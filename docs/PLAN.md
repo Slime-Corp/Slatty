@@ -59,3 +59,7 @@ Not planned; the owner decides which become milestones.
   pinned Action receives no fix by itself.
 - **A Windows runner in CI** for the core's tests, beside Wine, which let no false failure through but is
   not Windows: NTFS's file index, renames and junctions behave as Windows does only there.
+- **The window driven from outside in a headless [Yuna](https://github.com/Slime-Corp/Yuna)** (`yuna msg call`:
+  keyboard, pointer, accessibility, captures), for Stage 5's end-to-end checks: nothing does it today. It
+  could also replace sway in `crates/measure/src/session.rs`, but only once Iced and the port are both
+  measured in it, as figures taken in another compositor do not compare.
