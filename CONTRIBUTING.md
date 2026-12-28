@@ -3,8 +3,9 @@
 Thanks for your interest. Slatty is young; an issue saying what works or fails with a given
 game is as valuable as code.
 
-If you work with an AI coding agent, point it to [AGENTS.md](AGENTS.md) first: it also holds the
-rules the code depends on, which apply to everyone.
+The rules the code depends on, and why, are in [docs/rules/](docs/rules/README.md), a page for each
+topic. `python3 scripts/rules.py <path>` names the pages that concern a file: read them before changing it.
+If you work with an AI coding agent, point it to [AGENTS.md](AGENTS.md) first.
 
 ## Development environment
 
@@ -28,25 +29,22 @@ X11, Vulkan and libudev development files, umu-launcher and Comet on `PATH`, and
 ## Before sending a change
 
 ```sh
-scripts/check.sh --fast                   # while working and before a commit; it says what it skips
-scripts/check.sh                          # every check below and more, as CI runs it
-scripts/check.sh linux                    # one of its parts: linux, windows, package or docs
-cargo fmt
-cargo clippy --workspace --all-targets    # no warning
-cargo test --workspace
-cargo build --workspace                   # last: tests and clippy do not rebuild the binaries
+scripts/check.sh --fast       # while working and before a commit; it says what it skips
+scripts/check.sh              # everything, as CI runs it
+scripts/check.sh linux        # one of its parts: linux, windows, package or docs
+cargo build --workspace       # last: tests and clippy do not rebuild the binaries
 ```
 
 A debug build keeps only the debug information that a backtrace needs. To read variables in a
 debugger, build with `cargo build --profile debugging`, into `target/debugging`.
 
 `scripts/check.sh` says at its head what it runs, in four parts: Linux, Windows (built from Linux,
-the core's tests under Wine), the Nix package and the documents: their links, and the length of
-the two files every agent reads at each session, `AGENTS.md` (at most 1,500 words) and
-`docs/PLAN.md` (at most 2,000; what it outgrows goes to `docs/debt.md` and `docs/history.md`). CI
-(`.github/workflows/ci.yml`) runs it unchanged, each part in a job of its own, at the same time
-([ADR-0026](docs/adr/0026-ci-runs-the-checks-in-three-parts-at-once.md)); a push that changes only
-Markdown files runs the links alone ([ADR-0033](docs/adr/0033-a-push-of-markdown-alone-checks-only-the-links.md)).
+the core's tests under Wine), the Nix package and the documents: their links, the pages of rules
+(their form, and that what they cite still exists), and the length of the two files every agent
+reads at each session, `AGENTS.md` and `docs/PLAN.md`. The documents' part needs `python3`, which the
+Nix shell does not bring: nearly every Linux system has it. CI (`.github/workflows/ci.yml`) runs the
+four parts unchanged, each in a job of its own, at the same time; a push that changes only Markdown
+files runs the documents' part alone.
 It runs on every push to `main` and every pull request, and every Monday at 06:41 UTC even without
 a push, so that new advisories against the dependencies and changes to the CI's environment show
 while the project is at rest; a push cancels the run in progress. `gh workflow run ci.yml` (or the
@@ -55,12 +53,10 @@ confirm at once that a fix clears an advisory. GitHub turns the weekly run off a
 60 days without activity on a public repository: a click in the Actions tab turns it back on.
 Build last: the person testing your change runs `target/debug/slatty-gui`.
 
-- Keep behaviour in `slatty-core`, so both front ends share it; user-visible wording lives in the
-  front ends.
+- Keep behaviour in `slatty-core`, so both front ends share it; user-visible wording, short and
+  plain, lives in the front ends.
 - Add a test for every behaviour change, and a failing test first for every bug fix. Anything that
   writes or deletes user data needs one. Test data is visibly fake (`[FAKE]` titles, made-up ids).
-- Never present a feature as working against GOG on the strength of simulated tests: a line goes
-  into [docs/compatibility.md](docs/compatibility.md) only after a real check.
 - Update the documentation in the same change ([below](#documentation)); new features go into
   [CHANGELOG.md](CHANGELOG.md).
 
@@ -69,18 +65,20 @@ Comet, and the checks against GOG and Steam.
 
 ## Documentation
 
+The documentation describes the code as it is now, for a Rust developer who has never seen the
+project: limits are stated plainly, a partial feature is said to be partial, a term the project coins is explained where it is used, and nothing
+refers to a conversation the reader cannot see. A change that leaves a document wrong is not finished.
 Each kind of fact has one home; other documents link to it rather than copy it. Update it in the
 same change:
 
 | When you change… | Update |
 |---|---|
-| What an item does, its contracts, its limits | The code's documentation |
+| What an item does, its invariants, its errors, its panics, its limits | The code's documentation |
 | A module or a flow | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| A decision (a framework, a platform, a format, a security choice, something tried and dropped) | A new ADR in [docs/adr/](docs/adr/README.md), from `0000-template.md`, and the index |
-| A milestone's status, an idea for later | [docs/PLAN.md](docs/PLAN.md); a finished milestone or stage moves to [docs/history.md](docs/history.md) |
-| The known debt: a shortcut taken, a bar missed, something not checked for real | [docs/debt.md](docs/debt.md) |
-| A review or an audit: its scope, findings and what became of them | [docs/audits/](docs/audits/), one file per audit |
-| A stage reshaped, merged or dropped, a budget | [docs/ROADMAP.md](docs/ROADMAP.md), with an ADR |
+| A rule: what a change must respect, why, what was refused | Its page in [docs/rules/](docs/rules/README.md), written by the change that first touches a topic without one |
+| What is being done, an idea for later | [docs/PLAN.md](docs/PLAN.md); a milestone that waits has its file in `docs/plan/`, deleted once it is done |
+| The known debt: a shortcut taken, a bar missed, dead code found, something not checked for real | [docs/debt.md](docs/debt.md) |
+| A stage reshaped, merged or dropped, a budget | [docs/ROADMAP.md](docs/ROADMAP.md), which the owner decides |
 | How something is tested or measured, a test that needs real tools | [docs/testing.md](docs/testing.md) |
 | A figure measured | [docs/measurements.md](docs/measurements.md) |
 | A real check against GOG, Steam, Epic or Windows (pass or fail) | [docs/compatibility.md](docs/compatibility.md) |
@@ -149,14 +147,16 @@ turns it back on.
 - Comment only what the code cannot say: a reason, a known limit, a source.
 - Write the least code that solves the problem; prefer small, explicit functions over abstractions
   for needs nobody has yet. Match the surrounding code.
+- Look for an existing helper first: one way to do a thing. Two found: make them one, or report it.
+- Do not write again what the standard library does without a measurement that asks for it.
+- No commented-out code. A doc comment says what happens in plain sentences ("Whether…", "Starts what
+  downloads next…").
 
 ## Secrets and privacy
 
-- Never log or print tokens, codes or addresses that carry them. Use `Secret` for sensitive values,
-  and `Error::network`, which strips addresses.
-- Never pass secrets as process arguments.
-- A new request to a host other than GOG's needs a switch in Settings, off until turned on, and a
-  line in [SECURITY.md](SECURITY.md#what-leaves-your-computer). No telemetry.
+The rules are on [their page](docs/rules/secrets-and-privacy.md): no secret in a log, an error or a
+process argument; a request to a new host has a switch in Settings, off until turned on, and a line in
+[SECURITY.md](SECURITY.md#what-leaves-your-computer); no telemetry.
 
 ## Real accounts and installations
 
@@ -177,11 +177,9 @@ hand; an agent or a test never acts through them, and reads only what it needs:
   fixed pattern (`grep -oE`): never the raw output, nor output masked afterwards. Raw output names
   the account and its games.
 
-## Reverse-engineered services
+## Reverse-engineered services, and code from elsewhere
 
-When you rely on a GOG behaviour, cite where it comes from (a project, a document, a capture you
-made) and record its status in [docs/gog-integration.md](docs/gog-integration.md).
-
-Code derived from GPL projects such as heroic-gogdl is welcome, with a note naming the source.
+The rules are on [their page](docs/rules/outside-knowledge.md): what "Verified" means, a source for each
+behaviour of GOG or Epic, and which code may come in. Code derived from GPL projects such as
+heroic-gogdl is welcome, with a note naming its source; code from projects without a licence is not.
 heroic-gogdl and Heroic are GPL-3.0-only: what is derived from them is distributed under GPL-3.0.
-Do not copy code from projects without a licence.

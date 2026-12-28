@@ -345,7 +345,7 @@ Settings → Privacy for steps 4 and 6 (the command line has no switch for it).
 
 ## Checks on Windows
 
-M3.3's check by hand ([PLAN.md](PLAN.md#m33--play-a-gog-game)), on Windows 10 or 11, with a GOG
+M3.3's check by hand ([m3.3.md](plan/m3.3.md)), on Windows 10 or 11, with a GOG
 account: it installs a game, plays it (play time is sent to GOG) and syncs its saves. Choose a small
 GOG game with cloud saves; one whose setup installs a redistributable (Visual C++, DirectX) checks
 the administrator prompt too. Back up its saves first if the account has played it. Record each

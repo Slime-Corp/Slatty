@@ -2,8 +2,8 @@
 
 Slatty runs on Linux today. This page holds what porting it to Windows 10 and 11 (x86-64) needs to
 know: how it is built and checked, where Slatty depends on Linux, and the open questions. The
-port's goals and limits are decided in [ADR-0022](adr/0022-windows-hosts.md); its milestones and
-where each stands are Stage 3 of [PLAN.md](PLAN.md).
+port's goals and limits are decided in [ADR-0022](adr/0022-windows-hosts.md); its milestones are
+[M3.3](plan/m3.3.md), with what stays open, and [the rest of Stage 3](plan/stage-3.md).
 
 ## How it is built and checked
 

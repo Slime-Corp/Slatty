@@ -3,9 +3,9 @@
 > Living document, set by the owner on 2026-11-04; its direction set on 2026-11-07
 > ([ADR-0034](adr/0034-what-slatty-is-to-become.md)), its bar against the market on 2026-11-08
 > ([ADR-0036](adr/0036-slattys-bar-against-the-market.md)). It defines direction, ordering and exit
-> criteria. It is not a task list: the current plan lives in [PLAN.md](PLAN.md), and decisions live in
-> [adr/](adr/README.md). Stages will be merged, reduced, reordered or dropped as the project evolves;
-> each such change is recorded in an ADR.
+> criteria. It is not a task list: the current plan lives in [PLAN.md](PLAN.md), and the rules in force
+> in [rules/](rules/README.md). Stages will be merged, reduced, reordered or dropped as the project
+> evolves; the owner decides each such change.
 
 ## 1. Vision
 
@@ -26,7 +26,8 @@ games in one place, the couch mode and the Steam Deck, saves that follow between
 the Deck, and Windows games isolated. No other launcher does the last three.
 
 It runs on Linux today. Its interface moves to uwui, built in SlimeEngine and in its own
-repository: Slatty is one of the programs of uwui's first stage, ported whole
+repository: Slatty is ported whole, in
+[uwui's Stage 3](https://github.com/Slime-Corp/uwui/blob/main/docs/ROADMAP.md)
 ([Stage 5](#stage-5--the-interface-on-uwui-windows-included--03)). New interface work waits
 except for the [launch environment editor](adr/0044-launch-environment.md).
 Slatty pauses until its turn comes; then its interface moves first, the Steam
@@ -38,7 +39,7 @@ Deck and saves everywhere next, Windows after
 
 1. **Safety before features.** A destructive action refuses when something looks wrong, or keeps a
    copy first; nothing is written through a link out of a game folder; saves are never lost
-   ([AGENTS.md](../AGENTS.md#files-and-data-safety)).
+   ([rules](rules/game-files.md)).
 2. **Honest about GOG and the others.** Nothing is called verified before a check against the real
    service, recorded in [compatibility.md](compatibility.md).
 3. **Private by default.** Every third party is off until turned on; no telemetry
@@ -204,7 +205,8 @@ alone ([ADR-0036](adr/0036-slattys-bar-against-the-market.md)).
 
 ### Open
 
-Each is decided by an ADR at the stage where it becomes necessary, not earlier.
+Each is decided at the stage where it becomes necessary, not earlier, and written on its topic's page of
+[rules](rules/README.md).
 
 | Topic | Candidates | Decide at |
 |---|---|---|
@@ -239,9 +241,9 @@ pause; Stages 5, 6 and 8; the rest of Stage 3; Stages 4, 10, 9 and 11
 ([ADR-0025](adr/0025-paused-after-m3-3-until-slime-ui.md),
 [ADR-0034](adr/0034-what-slatty-is-to-become.md)). Stage 7 is folded into Stage 5.
 
-The pause lasts until Slatty's turn in uwui's first stage
-([ADR-0030](adr/0030-ported-second-onto-uwui.md),
-[SlimeEngine's ADR-0206](https://github.com/HoneySlatt/SlimeEngine/blob/main/docs/adr/0206-slatty-ported-again-the-daw-later.md)).
+The pause lasts until Slatty's turn, in
+[uwui's Stage 3](https://github.com/Slime-Corp/uwui/blob/main/docs/ROADMAP.md)
+([ADR-0030](adr/0030-ported-second-onto-uwui.md) placed it in uwui's first; the owner has moved it since).
 Only M3.3's check on Windows, M5.0, Iced's figures measured again
 ([ADR-0031](adr/0031-iceds-figures-measured-again-during-the-pause.md)), and M5.1 to M5.4, two
 problems of data, the compatibility of stored formats and a watch for new versions
@@ -293,23 +295,24 @@ unchanged.
 - Wine without Proton for the games Slatty installs (it exists for imported games);
 - the parsers of outside data (Steam's VDF and `appinfo.vdf`, GOG's manifests, Linux installers,
   archives) fuzzed with `cargo fuzz`, from a nightly toolchain in the development shell, decided
-  in an ADR; with the same toolchain, Miri run on the tests of `unsafe` code it can run, those it
+  then; with the same toolchain, Miri run on the tests of `unsafe` code it can run, those it
   cannot listed with the reason (the owner's decision, 2026-11-05);
 - the budgets `library_at_10000_games` measures checked by `scripts/check.sh` in CI, with limits
   for CI's machines written in the quality bar;
 - an open, documented export of the library, and existing installs adopted from Lutris and
   Minigalaxy, beside Heroic's import;
-- emulated games' metadata fetched once turned on, an optional piece, from a source decided by an
-  ADR ([ADR-0036](adr/0036-slattys-bar-against-the-market.md)).
+- emulated games' metadata fetched once turned on, an optional piece, from a source to be
+  decided ([ADR-0036](adr/0036-slattys-bar-against-the-market.md)).
 
 **Exit.** The parsers fuzzed and the budgets checked in CI, and Slatty installed and run from a
 distribution's own package, recorded in [compatibility.md](compatibility.md).
 
 ### Stage 5 — The interface on uwui, Windows included → 0.3
 
-**Goal.** Slatty's interface drawn by uwui, on Linux and on Windows, as one of the programs of
-uwui's first stage ([ADR-0030](adr/0030-ported-second-onto-uwui.md),
-[ADR-0034](adr/0034-what-slatty-is-to-become.md)). Starts when uwui's plan opens Slatty's port.
+**Goal.** Slatty's interface drawn by uwui, on Linux and on Windows
+([ADR-0030](adr/0030-ported-second-onto-uwui.md), [ADR-0034](adr/0034-what-slatty-is-to-become.md)).
+Starts when uwui's plan opens Slatty's port, in its Stage 3; what it starts from is in
+[plan/stage-5.md](plan/stage-5.md).
 0.3 is released for Linux once the exit holds, on a pinned revision of uwui, without waiting for
 the API to be declared stable; Windows' first release is Stage 3's, 0.6.
 
@@ -391,7 +394,7 @@ port, through uwui's translation, whose files are the way for others to add a la
 **Goal.** A game played on the computer goes on on the Deck, whatever its store.
 
 - Games without a store's cloud synced through the person's storage, a folder or a WebDAV server,
-  in a format decided by an ADR, with the rules of [cloud-saves.md](cloud-saves.md).
+  in a format to be decided, with the rules of [cloud-saves.md](cloud-saves.md).
 - Save locations from Ludusavi's manifest, once turned on, or chosen by hand.
 - Each game's save history shown, an older version brought back in one gesture.
 - Play time per game, sessions and simple statistics, followed between devices.
@@ -439,7 +442,7 @@ turned the mods off, its files verified unchanged, recorded in [compatibility.md
 **Goal.** Saves and play time exchanged between the computer and the Deck directly, on the local
 network, without a storage between them.
 
-- The pairing and trust, shared with Opium Connect, decided by an ADR.
+- The pairing and trust, shared with Opium Connect, to be decided.
 
 **Exit.** Two devices paired, a save exchanged both ways, every case tested.
 

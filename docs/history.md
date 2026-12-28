@@ -102,7 +102,7 @@ again as a conflict ([limits](cloud-saves.md#known-limits)).
 **Not verified.** Against GOG's real cloud: no sync ran on the owner's account, and the program
 was not run, as a sync needs GOG's real cloud; the change is in the core alone, under its tests. Whether GOG lists
 two hashes for the same content sent twice by Slatty itself, whose gzip is the same each time.
-Whether this caused [M3.3](PLAN.md#m33--play-a-gog-game)'s open failure: the owner reads it from
+Whether this caused [M3.3](plan/m3.3.md)'s open failure: the owner reads it from
 the backups kept in the virtual machine.
 
 **Where it stands.** Done 2026-12-14.
@@ -197,7 +197,7 @@ notifications reach the owner.
 
 The milestones of Windows' port done under Stage 3
 ([ADR-0022](adr/0022-windows-hosts.md)); the stage's goal, what stays open and the rest of its
-milestones are in [PLAN.md](PLAN.md#stage-3--windows).
+milestones are in [PLAN.md](plan/stage-3.md).
 
 ### M3.1 — The Windows build environment
 
@@ -239,7 +239,7 @@ way:** play time counted the computer's sleep on Windows; uninstalling a folder 
 junction left the junction; a read-only save, or a read-only file of the game, could not be replaced
 or deleted; the default games folder was relative to where Slatty started, as Windows sets no
 `HOME`. What remained open after the check, and what was not checked, are in
-[M3.3](PLAN.md#m33--play-a-gog-game).
+[M3.3](plan/m3.3.md).
 
 ## Stage 2 — Beyond GOG → 0.2.0 (2026-10-27)
 

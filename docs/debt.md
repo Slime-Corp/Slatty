@@ -21,6 +21,10 @@ removed when it is paid; the current stage's plan is in [PLAN.md](PLAN.md).
   change to `core/src/comet.rs`.
 - **Not checked for real**: the couch mode on a Steam Deck (Stage 6) and on a television; emulated
   games in each emulator; the rest is listed in [compatibility.md](compatibility.md).
+- **Two fixes made during the pause were not checked for real**: a GOG cloud file sent again with the
+  same content (M5.1) ran against the simulated cloud alone, never GOG's; the game files the person
+  changed (M5.3) ran on made-up games, under Wine for Windows' part. With the next real checks
+  ([issue 7](https://github.com/Slime-Corp/Slatty/issues/7)).
 - **The lowest hardware tier and the Steam Deck are not measured**
   ([quality bar](ROADMAP.md#quality-bar)), nor Intel's and NVIDIA's GPUs: the budgets are measured
   on the high tier alone. The lowest tier is now the owner's laptop

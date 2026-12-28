@@ -1,6 +1,6 @@
 # Architecture
 
-This page is for people reading or changing the code. [AGENTS.md](../AGENTS.md) lists the rules
+This page is for people reading or changing the code. [docs/rules/](rules/README.md) holds the rules
 the code depends on; [SECURITY.md](../SECURITY.md) the protections, from the user's side.
 
 ## Overview
@@ -229,7 +229,7 @@ load credentials with `Account::load_for`, which refuses when another account is
   (`ui::widgets::grid_rows`), a space of the same height when out of view: a row still in view
   after a scroll is the same child, and Iced keeps what it laid out for it (titles in scripts the
   font lacks are slow to shape).
-- **Lists are kept.** The games each tab lists (`library::Lists`) are kept until a message that
+- **Lists are kept**, so that `view` does no work for each game. The games each tab lists (`library::Lists`) are kept until a message that
   can change them; those that cannot (scroll steps, frames, covers, progress…) are in
   `Message::keeps_lists`. A new message that comes many times a second, or with the others just
   after start, and changes no list belongs there. One that changes what a list shows must not be
@@ -260,43 +260,19 @@ application itself is measured, and [measurements](measurements.md) what it foun
 
 ## Rules every part follows
 
-- **Game ids.** A game id names files (locks, records, prefixes, covers), so it is checked before
-  any path is built from it. `store::of` accepts GOG's product id, `steam-<app id>`,
-  `epic-<app name>`, `local-<number>` and `emu-<number>`, and refuses anything unsafe in a file
-  name. `paths::check_owned_id` accepts all but Steam's, and guards whatever installs, records or
-  deletes a game's files: a Steam game's files, which Steam owns, never are. `paths::check_game_id` accepts GOG's alone and
-  guards every request to GOG about a game, so GOG never learns of the others.
-- **One operation per game.** Installing, discarding an install, verifying or repairing, updating
-  or changing content, uninstalling, syncing cloud saves (checking does not), running setup and
-  playing each hold `locks/game-<id>.lock`. A second one on the same game, from the same process
-  or another (command line and interface), is refused rather than touch files in use. A game
-  started from Slatty keeps it busy until its last process ends, even once the launcher
-  closed or crashed: the session supervisor holds `session-<id>.lock` while it runs.
-- **Staged writes.** Files are written under a temporary name, then renamed
-  (`fsutil::write_atomic`, `temp_sibling`). A game folder appears only once every file is
-  verified. Nothing is written through a symbolic link that leads out of the game folder
-  (`installer::refuse_outside`, `leads_inside`), and every path from GOG goes through
-  `installer::safe_relative`.
-- **Destructive actions refuse or keep a copy.** Only files Slatty installed (its install
-  record) are ever deleted from a game folder. One the person changed since is copied before a
-  repair or an update replaces or deletes it (`installer::keeper`), and left by an uninstall
-  ([ADR-0046](adr/0046-game-files-the-person-changed.md)). Saves are copied before they are
-  replaced.
-- **Network behind traits.** `galaxy::ContentSource`, `cloud::CloudTransport` and
-  `installer::linux::Source` have in-memory fakes with fault injection, so tests need no network.
-  Read-only requests go through `http::json` and `http::bytes`, which retry transient failures.
+They are in [docs/rules/](rules/README.md), a page for each topic: secrets and privacy, game files, saves and
+stored data, what is known of GOG and Epic. What they rest on:
+
+- **Game ids.** `store::of` accepts GOG's product id, `steam-<app id>`, `epic-<app name>`,
+  `local-<number>` and `emu-<number>`. `paths::check_owned_id` accepts all but Steam's,
+  `paths::check_game_id` GOG's alone.
+- **Locks.** An operation on a game holds `locks/game-<id>.lock`; the session supervisor holds
+  `session-<id>.lock` while the game runs, even once the launcher closed or crashed, and the first
+  counts as held with it. A check of cloud saves takes no lock.
+- **Requests that only read** go through `http::json` and `http::bytes`, which retry transient
+  failures.
 - **Settings** are key/value rows, each with a constant key, a getter defaulting sensibly when the
-  row is missing and a setter in `settings.rs`. The database changes only by appending a migration
-  to `db::MIGRATIONS`.
-- **Stored formats** ([ADR-0045](adr/0045-how-stored-formats-evolve.md)). A file Slatty keeps and
-  cannot fetch again says its `format`, 1 when absent; a newer one, when its `readable_from` allows,
-  is read and never rewritten by an older build, and otherwise shown as unreadable and kept. One
-  entry a build cannot read never hides the others, and a field may always be missing, written by
-  an older build. A change of what a column means, or a new kind of runner, platform or emulator,
-  comes with a migration, which an older build refuses. Built file by file with each one's first
-  change: today the install record alone says its format; `stored::access` reads it, and Epic's
-  install file is checked too. `installer::check_writable` guards whatever would change a game's
-  record. The rest is [debt](debt.md).
+  row is missing and a setter in `settings.rs`.
 
 ## Main flows
 
@@ -938,29 +914,8 @@ What a newcomer breaks without knowing:
   ([gog-integration.md](gog-integration.md)).
 - **An Iced `stack` takes the size of its first layer** ([Interface](#interface)).
 
-## Design decisions
+## Why it is built this way
 
-Why the code is built this way, and what was rejected, is recorded one decision at a time in the
-[architecture decision records](adr/README.md): the tools Slatty leaves external, the licence, the
-database, secrets and third parties, sign-in, Linux builds, sessions, isolation, Proton builds,
-Comet, cloud sync, Steam, the interface's framework and state, images and grids at 10,000 games,
-the couch mode, and Windows hosts.
-
-## Security principles
-
-The protections are told from the user's side in [SECURITY.md](../SECURITY.md); in the code:
-
-- no password field; tokens only in the keyring (Comet's short-lived 0600 handoff file aside), or,
-  when the person chooses it, in 0600 files of their own (`credentials`, ADR-0040); never in
-  process arguments or logs, wrapped in `Secret`;
-- network errors stripped of their address (`Error::network`), since some GOG endpoints take tokens
-  in the query string; the token sent only to `https://` addresses on `gog.com` (`http::gog_only`);
-- Slatty's folders 0700 and its database 0600, set again at every start;
-- on Linux, core dumps off for every Slatty process and the programs it starts
-  (`platform::no_core_dumps`, first thing in `main`): a dump would hold the tokens, copied in
-  buffers far beyond `Secret`; the Steam client and the desktop's programs get theirs back
-  (`platform::with_core_dumps`) ([ADR-0037](adr/0037-core-dumps-kept-off.md));
-- every request Slatty itself sends to a host other than GOG's has a switch in Settings,
-  off until turned on, and a line in SECURITY.md, which also lists what the programs it starts
-  contact (umu asks Valve about its runtime, Comet talks to GOG);
-- no telemetry.
+[docs/rules/](rules/README.md) says it topic by topic, with what was refused. For the topics that have no
+page yet, the decision records do: their [index](adr/README.md) says which. The protections are told
+from the user's side in [SECURITY.md](../SECURITY.md).

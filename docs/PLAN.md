@@ -1,174 +1,61 @@
 # Plan
 
-The current stage and its milestones. See [known debt](debt.md), the [roadmap](ROADMAP.md)
-and [decisions](adr/README.md). Each milestone is a small, verifiable step of a stage.
+What is being done now, and what follows. The direction and each stage's exit are in the
+[roadmap](ROADMAP.md#4-stages); what falls short is in the [known debt](debt.md).
 
-Every milestone ends with the definition of done in [`AGENTS.md`](../AGENTS.md#definition-of-done).
+## Now: paused
 
-## Current
+0.2.0 is released on Linux and people use it. Slatty waits for its turn to move onto uwui, the
+interface framework that replaces Iced: that is Stage 5 here, and Stage 3 of
+[uwui's roadmap](https://github.com/Slime-Corp/uwui/blob/main/docs/ROADMAP.md), which says what comes
+before it. No milestone is open.
 
-- **Stage 3 — Windows** ([ADR-0022](adr/0022-windows-hosts.md)): a GOG game installs and plays on
-  Windows from the command line ([M3.3](#m33--play-a-gog-game)), checked by the owner on Windows 11
-  with one failure open. What Slatty depends on Linux for, and the port's open questions, are in
-  [windows-port.md](windows-port.md).
-- **During the pause** ([ADR-0041](adr/0041-data-fixes-and-a-watch-during-the-pause.md), the
-  owner's choice of 2026-12-13): [M5.1](history.md#m51--a-cloud-file-sent-again-with-the-same-content)
-  to [M5.4](history.md#m54--a-watch-for-new-versions), two problems of data in 0.2.0, the
-  compatibility of stored formats ([ADR-0045](adr/0045-how-stored-formats-evolve.md)) and a watch
-  for new versions ([ADR-0047](adr/0047-a-monthly-report-of-new-versions.md)). All are done; no
-  other milestone is planned before Stage 5.
-- **Paused** ([ADR-0025](adr/0025-paused-after-m3-3-until-slime-ui.md)) until uwui's plan opens
-  Slatty's port, whole, in uwui's first stage ([ADR-0030](adr/0030-ported-second-onto-uwui.md),
-  [ADR-0034](adr/0034-what-slatty-is-to-become.md)). The one new Iced feature during the pause,
-  [global and per-game launch variables](adr/0044-launch-environment.md), is implemented. What
-  Slatty asks of uwui is in [uwui-needs.md](uwui-needs.md).
-- **Rust toolchain**: keep the current toolchain and the declared minimum of Rust 1.90 during
-  the pause. Reassess the stable release available when Stage 5 starts
-  ([ADR-0039](adr/0039-rust-toolchain-review-at-resumption.md)).
-- **The bar, set against the market** on 2026-11-08
-  ([ADR-0036](adr/0036-slattys-bar-against-the-market.md)): Steam and Heroic measured on the
-  moments of play, the lowest tier measured before 0.3, features placed in their stages
-  ([ROADMAP.md](ROADMAP.md#quality-bar)). Slatty's present build times, as a floor: the owner's go
-  given on 2026-11-11; `scripts/compile-times.sh` ([testing.md](testing.md#build-times)) waits
-  for a machine at rest, which agents' sessions did not leave, and has not yet run to its end.
-  The laptop: its memory runs at 2,400 MT/s, not the module's 3,200; its display, storage and
-  driver are still to read. The high tier is a new machine since 2026-12-18, not yet measured
-  ([ADR-0043](adr/0043-a-new-machine-for-the-high-tier.md)).
-- **At the resumption**: Stage 5, the interface on uwui, released as 0.3 once its exit holds. Its
-  first milestone measures Iced again on the new high tier
-  ([ADR-0043](adr/0043-a-new-machine-for-the-high-tier.md)), then, under Iced, moves the rules of
-  `slatty-app`'s `update` into pure models with their tests, and the queue, the jobs' states and
-  automatic updates into the core
-  ([ADR-0038](adr/0038-long-operations-owned-by-the-core.md)), with the foundations of
-  [ADR-0041](adr/0041-data-fixes-and-a-watch-during-the-pause.md): errors as data, the store
-  routing in the core, the state's tests out of the Iced crate, the toolchain reviewed and chrono
-  replaced; then the views on uwui, in signals
-  over them, with French and accessibility at level AA. Read first [the known debt](#known-debt)
-  and the open decisions of [ROADMAP.md](ROADMAP.md#open).
-- **A fix during the pause, 2026-12-12**: on the owner's Steam Deck, Game Mode could not unlock
-  the keyring, so play time, achievements and cloud saves failed there. The owner chose
-  **Sign-in without the keyring** ([ADR-0040](adr/0040-secrets-in-files-when-chosen.md)); checked
-  against a throwaway gnome-keyring locked with no prompter, not yet in a real Game Mode session.
-- **The audit of 2026-11-17** ([audits/2026-11-17-architecture.md](audits/2026-11-17-architecture.md))
-  found what to do before and during the port; ADR-0041 places its findings.
-- **Then** Stage 6, the Steam Deck (0.4); Stage 8, saves everywhere (0.5); the rest of Stage 3,
-  Windows (0.6), M3.3's open checks first; then Stages 4, 10, 9 and 11
-  ([ROADMAP.md](ROADMAP.md#4-stages)).
+What a session may do meanwhile:
 
-## Status
+- fix a bug or a vulnerability, or do what the owner asks. In the interface, drawn by Iced, fixes only:
+  the one feature allowed during the pause, the
+  [launch variables](adr/0044-launch-environment.md), is done;
+- keep the toolchain: Rust 1.90 is the minimum declared, and the newest stable release is taken when
+  Stage 5 starts ([ADR-0039](adr/0039-rust-toolchain-review-at-resumption.md)). Updates of crates that fix
+  an advisory do not wait;
+- read what comes by itself: CI's run each Monday, and the
+  [report of new versions](../CONTRIBUTING.md#dependencies) on the 1st of each month, whose first is due on
+  2027-01-01.
 
-| Milestone | Goal | Status |
-|---|---|---|
-| [M3.1](history.md#m31--the-windows-build-environment) | Slatty can be built for Windows from Linux | Done 2026-10-28 |
-| [M3.2](history.md#m32--everything-builds-for-windows) | Every crate builds for Windows, and the core's tests pass under Wine | Done 2026-11-05 |
-| [M3.3](#m33--play-a-gog-game) | A person plays a GOG game on Windows from the command line | Checked on Windows; one failure open |
-| [M5.0](history.md#m50--iceds-figures-measured-again) | Iced's figures measured again by a command, the reference for uwui's port | Done 2026-11-05 |
-| [M5.1](history.md#m51--a-cloud-file-sent-again-with-the-same-content) | A cloud file sent again with the same content is not downloaded again | Done 2026-12-14 |
-| [M5.2](history.md#m52--the-compatibility-of-stored-formats) | How stored formats evolve, decided | Done 2026-12-24 |
-| [M5.3](history.md#m53--game-files-the-person-changed) | Repair, updates and uninstall keep the files the person changed | Done 2026-12-24 |
-| [M5.4](history.md#m54--a-watch-for-new-versions) | Slatty is told of new versions of Rust, its crates and its flake's inputs | Done 2026-12-24 |
-| [M3.4](#m34--epic-and-steam) | A person plays Epic's and Steam's games on Windows | After Stages 5, 6 and 8 |
-| [M3.5](#m35--games-added-by-hand) | A person adds a game from no store on Windows | After Stages 5, 6 and 8 |
-| [M3.6](#m36--achievements) | Achievements through Comet on Windows | After Stages 5, 6 and 8 |
-| [M3.7](#m37--packaging) | A zip a person can download and run | After Stages 5, 6 and 8 |
-| [M3.8](#m38--real-checks) | Checked by a person on Windows 10 and 11, and documented | After Stages 5, 6 and 8 |
+Waiting for a person:
 
-## Stage 3 — Windows
+| What | Who and where |
+|---|---|
+| [M3.3](plan/m3.3.md): a GOG game played on Windows, one failure open | The owner reads the backups kept in the virtual machine |
+| Checks on real accounts, games and a Steam Deck | [Issue 7](https://github.com/Slime-Corp/Slatty/issues/7), and the end of [compatibility.md](compatibility.md) |
+| Slatty's build times, as a floor for uwui's | A machine at rest, for `scripts/compile-times.sh` ([testing.md](testing.md#build-times)) |
 
-Slatty on Windows 10 and 11 (x86-64), from the same code base, built and tested from Linux; Windows
-games played directly, without Proton; what only Linux has stays Linux's
-([ADR-0022](adr/0022-windows-hosts.md)). Up to M3.3 from the command line; M3.4 to M3.8 come after
-Stage 5, which brings the window on uwui, and Stages 6 and 8, and are planned again then, with what
-Stage 8 adds that needs no Linux ([ADR-0025](adr/0025-paused-after-m3-3-until-slime-ui.md),
-[ADR-0034](adr/0034-what-slatty-is-to-become.md)). Linux behaves exactly as before at
-every milestone.
+## Next, in this order
 
-### M3.3 — Play a GOG game
+- **[Stage 5](plan/stage-5.md)**: the interface on uwui, released as 0.3. It opens with a framing session,
+  which builds nothing.
+- **Stage 6**: the Steam Deck, and packages outside NixOS (0.4).
+- **Stage 8**: saves, play time and achievements that follow between machines (0.5).
+- **[The rest of Stage 3](plan/stage-3.md)**: Windows (0.6), M3.3's checks first, then M3.4 to M3.8.
+- **Stages 4, 10, 9 and 11**, in that order.
 
-- **Goal.** A person installs and plays a GOG game on Windows, from the command line.
-- **Delivers.** A Windows build installed (the download code is shared), started directly, its
-  session followed and stopped through a job object, play time recorded, GOG's setup run with the
-  person's consent for administrator rights, cloud saves in the real folders. The Linux-only
-  features (Proton, umu, isolation, Linux installers, Proton builds, the Galaxy service in a prefix)
-  refused on Windows where they start, with `Error::Unsupported`
-  ([ADR-0027](adr/0027-linux-features-refused-on-windows-not-compiled-out.md), the owner's choice
-  over compiling them out).
-- **Done when.** The flow's tests pass under Wine, and a person ran it on Windows.
-- **How to test.** `nix develop .#windows -c cargo test -p slatty-core -p slatty-cli`, in
-  `scripts/check.sh`'s `windows` part.
-- **By hand.** Install, play and sync a GOG game on Windows 10 or 11: the steps are in
-  [testing.md](testing.md#checks-on-windows).
-- **Where it stands.** Open: a launch right after `slatty cloud sync` downloaded all 10 of Hollow
-  Knight's saves, which that sync had found unchanged. Slatty logs no sync: the backups it made
-  then, kept in the virtual machine under `%APPDATA%\slatty\data\backups`, are what can show why.
-  The likely cause, a save GOG Galaxy sent again with the same content
-  ([M5.1](history.md#m51--a-cloud-file-sent-again-with-the-same-content), fixed since), holds if
-  each file backed up under `local` then is identical to the cloud's copy of that time; the
-  owner compares them (`slatty cloud diff` gives the cloud's copies as they are now).
-  Not checked: play time sent (the session lasted under a minute, which is not sent), a session
-  across the computer's sleep, and whether [the fixes made since](history.md#m33--play-a-gog-game)
-  work on Windows itself. These wait for the window (Stage 5). Comet stays off on Windows (M3.6).
+## Done in the stages still open
 
-### M3.4 — Epic and Steam
-
-- **Goal.** A person plays Epic's and Steam's games on Windows.
-- **Delivers.** Epic's games launched directly and signed in; Steam found from the registry, its
-  games listed, played, installed and uninstalled through the client, the game running found.
-- **Done when.** The tests pass under Wine, and a person ran both on Windows.
-- **By hand.** Play an Epic game and a Steam game on Windows.
-
-### M3.5 — Games added by hand
-
-- **Goal.** A person adds a game from no store on Windows.
-- **Delivers.** Programs, archives and installers added on Windows.
-- **Done when.** The tests pass under Wine, and a person added and played one on Windows.
-
-### M3.6 — Achievements
-
-- **Goal.** Achievements through Comet on Windows.
-- **Delivers.** Comet on Windows, and whether GOG Galaxy's service is needed there
-  ([windows-port.md](windows-port.md#open-questions)).
-- **Done when.** A person unlocked an achievement in a game on Windows, reported to GOG.
-
-### M3.7 — Packaging
-
-- **Goal.** A zip a person can download and run.
-- **Delivers.** A zip with `slatty.exe` and the licences, built by Nix. A release for Windows is
-  published only once M3.8 passes.
-- **Done when.** The zip built by Nix runs on Windows.
-
-### M3.8 — Real checks
-
-- **Goal.** Slatty checked by a person on Windows 10 and 11, and documented.
-- **Delivers.** The checks recorded in [compatibility.md](compatibility.md); the command line's and
-  the user guide's Windows parts; SECURITY.md (where secrets and files live on Windows); the README.
-- **Done when.** The stage's exit in
-  [ROADMAP.md](ROADMAP.md#stage-3--windows--06) holds.
-
-The stage closes with a stage audit, every dimension of the project's method, before 0.6 is
-released: mutation testing (`cargo mutants`) first on cloud sync, installs and uninstalls
-([ADR-0024](adr/0024-hardware-tiers-and-the-budgets-of-the-whole-loop.md)). Audits are recorded in
-[audits/](audits/).
-
-## Known debt
-
-What is known to fall short, and where each item is to be paid, is in
-[debt.md](debt.md).
+- M3.1 and M3.2: every crate builds for Windows from Linux, and the core's tests pass under Wine.
+- M5.0: Iced's figures measured by one command, `slatty-measure`, for uwui's port to be compared with.
+- M5.1: a cloud file sent again with the same content is no longer downloaded.
+- M5.2 and M5.3: how stored formats evolve ([rules](rules/saved-data.md#stored-formats)); the game files
+  the person changed are kept ([rules](rules/game-files.md#files-the-person-changed)).
+- M5.4: a monthly report of new versions.
 
 ## Ideas
 
-Not planned work: each says what it is and what it would gain. The owner decides which become
-milestones.
+Not planned; the owner decides which become milestones.
 
-- **GOG's services checked against the real ones**, on a schedule, read-only: a change of GOG's
-  (a new GOG Galaxy is announced for 2027) found before a person meets it. It needs a GOG account
-  where the check runs ([ADR-0041](adr/0041-data-fixes-and-a-watch-during-the-pause.md)).
-- **The GitHub Actions the workflows pin, told of too**: the monthly report leaves them out, and
-  a pinned Action receives no fix by itself.
-- **A Windows runner in CI** for the core's tests, beside Wine: Wine let through no false failure
-  but is not Windows (NTFS's file index, POSIX renames, junctions behave as Windows does only
-  there).
-
-A finished milestone moves to [`history.md`](history.md), leaving its row in the status table; a
-finished stage moves there in a few lines. This file holds the current stage only, within 2,000 words
-(`scripts/check.sh` refuses more).
+- **GOG's services checked on a schedule against the real ones,** reading only: a change of GOG's (a new
+  GOG Galaxy is announced for 2027) found before a person meets it. It needs a GOG account where the check
+  runs.
+- **The GitHub Actions that the workflows pin, told of too:** the monthly report leaves them out, and a
+  pinned Action receives no fix by itself.
+- **A Windows runner in CI** for the core's tests, beside Wine, which let no false failure through but is
+  not Windows: NTFS's file index, renames and junctions behave as Windows does only there.

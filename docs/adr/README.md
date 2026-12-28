@@ -1,11 +1,34 @@
 # Architecture decision records
 
-An ADR records one decision: its context, the decision, the alternatives rejected and the
-consequences. Once accepted, only its status changes. A later decision that replaces it whole makes
-it `Superseded by NNNN`; one that changes part of it makes it `Accepted; amended by NNNN`, and the
-newer one `Accepted; amends NNNN (what)`.
+History. The rules in force are in [docs/rules/](../rules/README.md); an ADR rules only the topics listed
+here, whose page is not written yet. No new ADR is written: a decision goes to its topic's page, and the
+change that first touches a topic without one writes it.
 
-New ADRs copy [`0000-template.md`](0000-template.md) and take the next free number.
+| Topic without a page | ADRs still in force |
+|---|---|
+| Launches: sessions, isolation, Proton builds, Comet, GOG's setup, launch variables | 0001, 0008, 0009, 0010, 0011, 0028, 0044 |
+| Steam: how its games are read and played | 0013, amended by 0034 |
+| Windows | 0022, 0027 |
+| The interface, on Iced until Stage 5 | 0015, 0016, 0017, 0018, 0020, 0021 |
+| Who owns long operations and the interface's state | 0038 |
+| The quality bar, its machines and its measures | 0023, 0024, 0031, 0036, 0043; the figures are in the [roadmap](../ROADMAP.md#quality-bar) |
+| Direction, stages and the pause | 0025, 0030, 0034, 0036, 0039, 0041; the stages are in the [roadmap](../ROADMAP.md#4-stages) |
+| Checks, CI, the report of new versions | 0026, 0033, 0047 |
+| The emblem | 0035 |
+
+Replaced by a page: 0002 and 0032 by [outside-knowledge.md](../rules/outside-knowledge.md); 0003, 0012 and
+0045 by [saved-data.md](../rules/saved-data.md); 0004, 0005, 0006, 0014, 0037 and 0040 by
+[secrets-and-privacy.md](../rules/secrets-and-privacy.md); 0007, 0029 and 0046 by
+[game-files.md](../rules/game-files.md). 0019 was superseded by 0038.
+
+One order changed since: 0030 has Slatty ported second onto uwui, in uwui's first stage. It is now ported
+in uwui's Stage 3 ([PLAN](../PLAN.md)). The rest of 0030 holds.
+
+## The records
+
+An ADR records one decision: its context, the decision, the alternatives rejected and the
+consequences. In the statuses below, a later decision that replaces one whole makes it `Superseded by
+NNNN`; one that changes part of it, `Accepted; amended by NNNN`.
 
 ADRs 0001 to 0022 record decisions taken before the project kept ADRs. They were written on
 2026-11-04 from the design decisions of [ARCHITECTURE.md](../ARCHITECTURE.md), the code and the
