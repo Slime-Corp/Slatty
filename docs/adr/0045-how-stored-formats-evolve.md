@@ -8,7 +8,7 @@
 
 Slatty keeps data it cannot fetch again, and a person may run an older build over it: going back
 after an update that misbehaves, the command line and the window of two builds, a second machine
-sharing the folder. The [audit of 2026-11-17](../audits/2026-11-17-architecture.md) (finding 5)
+sharing the folder. The [audit of 2026-11-17](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/audits/2026-11-17-architecture.md) (finding 5)
 found no rule for it. On the code of 2026-12-24 (`41c2982`), what Slatty stores, and how each says
 its format, is:
 
@@ -41,7 +41,7 @@ save folder as made again once ([CHANGELOG](../../CHANGELOG.md)). Two things wer
 `<data>/secrets/`, which 0.2.0 does not know (going back to it with **Sign-in without the
 keyring** on leaves the person signed out, the sessions still in their files), and the launch
 variables, which 0.2.0 ignores (its games start without them). The first change is near:
-[M5.3](../history.md#m53--game-files-the-person-changed) adds to the install record what tells a file
+[M5.3](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/history.md#m53--game-files-the-person-changed) adds to the install record what tells a file
 the person changed.
 
 ADR-0038 already decided part of it: a new state of a job comes only with a migration, so that an

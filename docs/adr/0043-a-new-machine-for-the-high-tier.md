@@ -9,7 +9,7 @@
 
 [ADR-0024](0024-hardware-tiers-and-the-budgets-of-the-whole-loop.md) makes the owner's machine the
 high tier. Until 2026-12-18 that machine was a Ryzen 7 5800X with a Radeon RX 6900 XT, and every
-figure in [measurements.md](../measurements.md) was taken on it.
+figure in [measurements.md](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/measurements.md) was taken on it.
 [ADR-0031](0031-iceds-figures-measured-again-during-the-pause.md) makes Iced's figures, taken by
 `slatty-measure`, the bar that Slatty's port onto uwui must reach.
 

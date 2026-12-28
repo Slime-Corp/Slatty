@@ -7,13 +7,17 @@
 #   windows  every crate checked for Windows in the `windows` shell, then the core's and the
 #            command line's tests under Wine (ADR-0022, ADR-0024).
 #   package  the Nix package.
-#   docs     the links between Markdown files (lychee, offline); AGENTS.md within 1,500 words and
-#            docs/PLAN.md within 2,000. A push to main that changes only Markdown files runs this
-#            part alone in CI (ADR-0033).
+#   docs     the links between Markdown files (lychee, offline); the pages of rules, by
+#            scripts/rules.py, and that script's own tests; AGENTS.md within 120 lines and 1,500
+#            words, docs/PLAN.md within 1,500 words. A push to main that changes only Markdown
+#            files runs this part alone in CI (ADR-0033).
 # Before any part, it checks that CI runs every part. With no argument it runs every part in turn:
-# what to run before a commit. `scripts/check.sh windows` runs one part. CI runs each part in a job
+# as CI does after each push. `scripts/check.sh windows` runs one part. `scripts/check.sh --fast` runs
+# what takes about a minute once the code was built, and names what it skipped: for use while working
+# and before a commit, never enough to call the work done. CI runs each part in a job
 # of its own, at the same time (.github/workflows/ci.yml, ADR-0026), inside the Nix development
-# shell (flake.nix), which provides every tool the script calls:
+# shell (flake.nix), which provides every tool the script calls but python3 (3.9 or newer), taken from
+# the system:
 # `nix develop --no-update-lock-file --command scripts/check.sh <part>`. The dependency step needs
 # network access (the advisory database); the tests never do. Tests that need real Proton, Comet or
 # bubblewrap, and the benchmarks, are ignored here: docs/testing.md says how to run them.
@@ -69,11 +73,40 @@ docs() {
   step "links between Markdown files"
   git ls-files -z '*.md' | xargs -0 lychee --offline --include-fragments --no-progress
 
+  step "pages of rules"
+  if ! command -v python3 > /dev/null; then
+    echo "python3 is needed for scripts/rules.py, and is not found: install it on the system" >&2
+    exit 1
+  fi
+  python3 -B scripts/test_rules.py
+  python3 -B scripts/rules.py
+
   # Every agent reads these two files at the start of every session, so their length is paid
   # each time.
   step "length of the files read at every session"
   words_at_most AGENTS.md 1500
-  words_at_most docs/PLAN.md 2000
+  words_at_most docs/PLAN.md 1500
+  if [[ $(wc -l < AGENTS.md) -gt 120 ]]; then
+    echo "AGENTS.md has over 120 lines: a rule on one topic goes to its page in docs/rules/" >&2
+    exit 1
+  fi
+}
+
+# What a commit can wait for: the documents and what `linux` finds soonest.
+fast() {
+  docs
+
+  step "format"
+  cargo fmt --all --check
+
+  step "lints"
+  cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  step "tests"
+  cargo test --workspace --locked
+
+  step "fast checks passed; skipped, and run by CI: the probe's lints, the code documentation," \
+    "cargo deny, the build, Windows and the Nix package"
 }
 
 # Fails when a file holds more words than its limit.
@@ -87,13 +120,17 @@ words_at_most() {
   fi
 }
 
-if [[ $# -eq 0 ]]; then
+only_fast=false
+if [[ $# -eq 1 && $1 == --fast ]]; then
+  only_fast=true
+  shift
+elif [[ $# -eq 0 ]]; then
   set -- "${parts[@]}"
 fi
 # Every name is checked before any part runs, so that a mistyped one fails at once.
 for part in "$@"; do
   if [[ " ${parts[*]} " != *" $part "* ]]; then
-    echo "unknown part: $part (the parts: ${parts[*]})" >&2
+    echo "unknown part: $part (the parts: ${parts[*]}; or --fast, alone)" >&2
     exit 2
   fi
 done
@@ -113,6 +150,10 @@ if ! grep -qF "scripts/check.sh docs" .github/workflows/ci.yml; then
   exit 1
 fi
 
+if $only_fast; then
+  fast
+  exit
+fi
 for part in "$@"; do
   "$part"
 done

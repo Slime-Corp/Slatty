@@ -139,7 +139,7 @@ include the test renderer's start-up, so only the difference means something; an
 out every widget anew, while the application keeps what it laid out for a row in view. Scrolling is
 measured in the application itself (below).
 
-What each benchmark found is in [measurements.md](measurements.md).
+The latest figure of each that has a budget is in the [quality bar](ROADMAP.md#quality-bar).
 
 ## The application at 10,000 games
 
@@ -208,16 +208,18 @@ Limits:
 
 - Frames are timed when they are drawn, before the compositor shows them.
 - `shown` includes the time the window waits for the compositor and the graphics card, which
-  is most of it ([measurements.md](measurements.md)). `library` in the log, when the state holds
+  is most of it. `library` in the log, when the state holds
   the library, does not depend on it.
 - The scroll moves through rows never shown before in that run, whose covers the interface reads
   as they come into view, as a person scrolling a library opened a moment ago.
 - A thread that ends during the 60 s of rest takes its wake-ups with it.
 - Input to visible response is not measured: Iced does not report it.
+- The fake profile holds no installed game, so its start hides what reading install records costs: about
+  0.1 ms for each game of 2,000 files, taken on a loaded machine (`reading_the_state_of_installed_files`).
 
 The simulator of the interface's tests rebuilds every widget each time, so it cannot show what Iced
-keeps between frames: scrolling is judged in the application itself. The figures are in
-[measurements.md](measurements.md).
+keeps between frames: scrolling is judged in the application itself. The latest figures
+are in the [quality bar](ROADMAP.md#quality-bar); a new one replaces the old, with its date and machine.
 
 ### The probe
 
@@ -345,7 +347,7 @@ Settings → Privacy for steps 4 and 6 (the command line has no switch for it).
 
 ## Checks on Windows
 
-M3.3's check by hand ([PLAN.md](PLAN.md#m33--play-a-gog-game)), on Windows 10 or 11, with a GOG
+M3.3's check by hand ([m3.3.md](plan/m3.3.md)), on Windows 10 or 11, with a GOG
 account: it installs a game, plays it (play time is sent to GOG) and syncs its saves. Choose a small
 GOG game with cloud saves; one whose setup installs a redistributable (Visual C++, DirectX) checks
 the administrator prompt too. Back up its saves first if the account has played it. Record each
@@ -383,7 +385,7 @@ nix develop .#windows -c cargo test --release -p slatty-core --no-run
    or Galaxy, then `.\slatty.exe cloud sync <id>`: it is downloaded, the previous copy backed up.
 9. **Flushing every file:** `slatty_core-<hash>.exe --ignored --nocapture syncing_every_small_file`,
    with `SLATTY_MEASURE_DIR` set to a folder of the disk games go on; the two times go to
-   [measurements.md](measurements.md).
+   the [debt](debt.md), in its item on what was checked under Wine only.
 10. **Maintenance:** `.\slatty.exe verify <id>`; damage a file and `.\slatty.exe verify <id>
     --repair`; then `.\slatty.exe uninstall <id>`: files added to the game folder stay.
 11. **Refusals:** `.\slatty.exe isolation <id> --on` and `.\slatty.exe proton list` say they are

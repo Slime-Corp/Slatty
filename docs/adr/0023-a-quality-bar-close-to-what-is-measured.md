@@ -13,7 +13,7 @@ applications include a library shown within 150 ms warm, nothing that wakes at r
 of outside data, and benchmarks that fail CI when they exceed their budget.
 
 Slatty had measured itself with Iced at 10,000 games before any budget existed
-([measurements.md](../measurements.md)). It already does better than the defaults on start-up,
+([measurements.md](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/measurements.md)). It already does better than the defaults on start-up,
 scrolling and memory. It misses one: a thread of zbus's pool, kept by the keyring's connection,
 wakes 120 times a minute at rest. Its parsers of outside data have tests of hostile input, but no
 fuzzing, which needs a nightly toolchain. `library_at_10000_games` runs by hand only.

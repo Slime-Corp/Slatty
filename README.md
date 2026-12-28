@@ -135,12 +135,10 @@ The [user guide](docs/user-guide.md) covers the window, and the
 
 - [User guide](docs/user-guide.md), [command line](docs/command-line.md),
   [cloud saves](docs/cloud-saves.md), [theming](docs/theming.md): using Slatty
-- [Architecture](docs/ARCHITECTURE.md) and its [decisions](docs/adr/README.md);
+- [Architecture](docs/ARCHITECTURE.md), the [rules](docs/rules/README.md) a change must respect;
   [GOG](docs/gog-integration.md) and [Epic](docs/epic-integration.md) integration, every service
-  used and its source; [compatibility](docs/compatibility.md); [testing](docs/testing.md) and
-  [measurements](docs/measurements.md)
-- [Roadmap](docs/ROADMAP.md) · [Plan](docs/PLAN.md) · [History](docs/history.md) ·
-  [Changelog](CHANGELOG.md) · [Glossary](docs/glossary.md)
+  used and its source; [compatibility](docs/compatibility.md); [testing](docs/testing.md)
+- [Roadmap](docs/ROADMAP.md) · [Plan](docs/PLAN.md) · [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [AI agents](AGENTS.md)
 
 ## Credits

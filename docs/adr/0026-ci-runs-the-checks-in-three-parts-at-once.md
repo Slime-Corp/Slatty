@@ -11,7 +11,7 @@
 20 minutes, to be reached with a cache of the Nix store and of Cargo's builds, and had
 `scripts/check.sh` run the core's tests under Wine. CI then ran `scripts/check.sh` as one job, every
 build cold: 30 min 44 s, before the Wine tests
-([measurements.md](../measurements.md#a-ci-run-every-build-cold-2026-11-05)).
+([measurements.md](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/measurements.md#a-ci-run-every-build-cold-2026-11-05)).
 
 What the figures showed:
 
@@ -74,4 +74,4 @@ cache smaller.
   caches of the old key stay until GitHub drops them, after 7 days unused or when the repository's
   10 GB are full; a pull request that changes a lock file keeps caches of its own. Several such
   changes in a week could push `main`'s caches out, for one cold run each.
-- The figures are in [measurements.md](../measurements.md#ci-in-three-parts-2026-11-05).
+- The figures are in [measurements.md](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/measurements.md#ci-in-three-parts-2026-11-05).

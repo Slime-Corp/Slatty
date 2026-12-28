@@ -7,7 +7,7 @@
 
 A mod often replaces a file of the game. The install record listed the paths and sizes of the files
 Slatty wrote, and nothing of their content, so the
-[audit of 2026-11-17](../audits/2026-11-17-architecture.md) (finding 1) found that a repair or an
+[audit of 2026-11-17](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/audits/2026-11-17-architecture.md) (finding 1) found that a repair or an
 update replaced such a file, and an uninstall deleted it, without a word or a copy. 0.2.0 does so.
 
 Something must tell a changed file from an intact one, without reading a game of 100 GB again at

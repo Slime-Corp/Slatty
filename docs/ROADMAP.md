@@ -3,9 +3,9 @@
 > Living document, set by the owner on 2026-11-04; its direction set on 2026-11-07
 > ([ADR-0034](adr/0034-what-slatty-is-to-become.md)), its bar against the market on 2026-11-08
 > ([ADR-0036](adr/0036-slattys-bar-against-the-market.md)). It defines direction, ordering and exit
-> criteria. It is not a task list: the current plan lives in [PLAN.md](PLAN.md), and decisions live in
-> [adr/](adr/README.md). Stages will be merged, reduced, reordered or dropped as the project evolves;
-> each such change is recorded in an ADR.
+> criteria. It is not a task list: the current plan lives in [PLAN.md](PLAN.md), and the rules in force
+> in [rules/](rules/README.md). Stages will be merged, reduced, reordered or dropped as the project
+> evolves; the owner decides each such change.
 
 ## 1. Vision
 
@@ -26,7 +26,8 @@ games in one place, the couch mode and the Steam Deck, saves that follow between
 the Deck, and Windows games isolated. No other launcher does the last three.
 
 It runs on Linux today. Its interface moves to uwui, built in SlimeEngine and in its own
-repository: Slatty is one of the programs of uwui's first stage, ported whole
+repository: Slatty is ported whole, in
+[uwui's Stage 3](https://github.com/Slime-Corp/uwui/blob/main/docs/ROADMAP.md)
 ([Stage 5](#stage-5--the-interface-on-uwui-windows-included--03)). New interface work waits
 except for the [launch environment editor](adr/0044-launch-environment.md).
 Slatty pauses until its turn comes; then its interface moves first, the Steam
@@ -38,7 +39,7 @@ Deck and saves everywhere next, Windows after
 
 1. **Safety before features.** A destructive action refuses when something looks wrong, or keeps a
    copy first; nothing is written through a link out of a game folder; saves are never lost
-   ([AGENTS.md](../AGENTS.md#files-and-data-safety)).
+   ([rules](rules/game-files.md)).
 2. **Honest about GOG and the others.** Nothing is called verified before a check against the real
    service, recorded in [compatibility.md](compatibility.md).
 3. **Private by default.** Every third party is off until turned on; no telemetry
@@ -59,8 +60,9 @@ until met ([debt.md](debt.md)).
 Rivals:
 
 - **The interface** is judged by uwui's screen of reference "Slatty's library", against Steam and
-  the native gThumb and Nautilus, with uwui's lead of three times on its *own cost*
-  ([glossary](glossary.md)) ([uwui's quality bar](https://github.com/HoneySlatt/uwui/blob/main/docs/ROADMAP.md#2-quality-bar)).
+  the native gThumb and Nautilus, with uwui's lead of three times on its *own cost*,
+  what it adds above a *blank window*, a program that only clears its window
+  ([uwui's quality bar](https://github.com/HoneySlatt/uwui/blob/main/docs/ROADMAP.md#2-quality-bar)).
 - **The moments of play** are measured against **Steam** and **Heroic**, and GOG Galaxy for Linux
   once it ships: Play to the game's first frame, installs and updates end to end, download
   throughput, Slatty's cost while a game runs, the couch mode's input to photon against Steam's
@@ -86,7 +88,7 @@ The lowest is the owner's laptop, the same machine as uwui's and Opium's lowest 
 
 | Tier | Reference machine | Display | Measured |
 |---|---|---|---|
-| Lowest | The owner's laptop: AMD Athlon Silver 3050U (2 cores, 2 threads), its Radeon Vega, 4 GB of memory in one channel shared with the GPU, about 3.25 GB left to programs; Linux. Its storage and Vulkan driver are not yet read; the cold start's budget on a hard disk is measured once a hard disk is at hand; Windows on this tier is not measured | Assumed 1920×1080 at 60 Hz, scale 1; read before its figures are set | No; measured and met as Stage 5's exit |
+| Lowest | The owner's laptop: AMD Athlon Silver 3050U (2 cores, 2 threads), its Radeon Vega, 4 GB of memory at 2,400 MT/s in one channel shared with the GPU, about 3.25 GB left to programs; Linux. Its storage and Vulkan driver are not yet read; the cold start's budget on a hard disk is measured once a hard disk is at hand; Windows on this tier is not measured | Assumed 1920×1080 at 60 Hz, scale 1; read before its figures are set | No; measured and met as Stage 5's exit |
 | Middle | The owner's Steam Deck OLED (Stage 6): Zen 2, 4 cores; RDNA 2; 16 GB; its own storage | 1280×800 at 90 Hz, HDR | No; its budgets are set at Stage 6, the lowest tier's apply until then |
 | High | The owner's desktop since 2026-12-18: Ryzen 7 7800X3D (8 cores, 16 threads), Radeon RX 9070 XT (RDNA 4, 16 GB), 32 GB of memory, its speed not yet read; NVMe. The figures before that date come from the former one, a Ryzen 7 5800X with a Radeon RX 6900 XT ([ADR-0043](adr/0043-a-new-machine-for-the-high-tier.md)) | 3840×2160 at 240 Hz, scale 1.5 | Not yet on this machine: Iced is measured again at the resumption |
 
@@ -94,32 +96,33 @@ GPU makers: AMD measured; Intel and NVIDIA not, until one is at hand. On a GPU t
 memory, video memory counts what it borrows from it (GTT) as well as `drm-memory-vram`.
 
 Budgets on the high tier, with the fake library of 10,000 games
-([testing.md](testing.md#the-application-at-10000-games)), release build. The figures measured are
-in [measurements.md](measurements.md).
+([testing.md](testing.md#the-application-at-10000-games)), release build. The latest
+figures are Iced's, taken on the former desktop; they are taken again before the port. How each is taken
+is in [testing.md](testing.md#the-application-at-10000-games).
 
-| Budget | Target | Measured by | Checked in |
-|---|---|---|---|
-| Library shown after start | The first frame drawn with the library in (the probe's `shown`, the compositor's wait included; the owner's choice, 2026-11-05) ≤ 95 ms warm, ≤ 135 ms cold | `slatty-measure` ([testing.md](testing.md#the-application-at-10000-games)) | By hand, when start-up changes |
-| Scrolling the grid | No frame missed at 240 Hz: p99 of the time between frames ≤ 5 ms, none above 6.25 ms (1.5 refresh intervals) | `slatty-measure desktop`, 1,200 frames | By hand, when the library or the grid changes |
-| Everything that moves, on uwui (Stage 5) | No refresh missed: scrolling, pages, drawers, the cover that flies to its page, the couch mode's focus; counted from the compositor's presentation feedback, variable refresh off | The port's probe | By hand, when motion changes |
-| Input to photon, on uwui (Stage 5) | Equal to uwui's blank window at the 99th percentile, within a tolerance and a sample count set at the first measure; desktop and couch mode | The light sensor's bench (SlimeEngine's Stage 6e) | By hand, once per stage |
-| Launching a game (set 2026-11-08, not measured yet) | Slatty's own cost above `umu-run` on the same game and Proton, isolation apart, at most a third of the best of Steam and Heroic; isolation within a budget of its own, its runtime copied once per version | Launches timed from outside, to the game's first frame | By hand, when launches change |
-| While a game runs (set 2026-11-08) | A blank window's video memory, a few tens of MB resident, no wake-up but the session's events; at most a third of the best rival's own cost | `slatty-measure`, with a fake game | By hand, when sessions change |
-| Back from a game (set 2026-11-08) | Slatty shown again within 100 ms of the game's end, the library in place and its first screen's covers shown | As above | As above |
-| Download controls (set 2026-11-08) | A speed cap held within 5 % over a stated window; Slatty says why each waiting download waits | A fake local server | By hand, when downloads change |
-| At 100,000 games (set 2026-11-08) | Lists made again, start and memory: figures set at Stage 5 by measure, on a fake profile of 100,000 games | `library_at_10000_games` and `slatty-measure`, on that profile | By hand, at Stage 5 |
-| `view` at 10,000 games | p99 ≤ 0.5 ms, library and Achievements | `library_at_10000_games` | By hand; in CI from Stage 4 |
-| Lists made again | ≤ 2.5 ms on the desktop, ≤ 3.5 ms in the couch mode | `library_at_10000_games` | As above |
-| A couch mode move | Shown in the next frame: message and view ≤ 0.1 ms | `library_at_10000_games` | As above |
-| At rest | No frame drawn, 0 CPU ticks, 0 wake-ups of Slatty's own in 60 s | `slatty-measure headless`: the probe's frames, `/proc/<pid>/stat`, context switches of every thread, voluntary and not (set 2026-11-05) | By hand, at each milestone that touches the interface or a background task |
-| Memory | ≤ 140 MB resident with every cover in; ≤ 200 MB after 200 game pages with key art | `slatty-measure headless`: `VmRSS` in `/proc/<pid>/status` | By hand, when images change |
-| Video memory (set 2026-11-05) | ≤ 256 MB with every cover in, after scrolling the whole grid, and after 200 game pages with key art | `slatty-measure headless`: `drm-memory-vram` in `/proc/<pid>/fdinfo` | As above |
-| GPU power at rest | No more than the desktop without Slatty | `slatty-measure desktop`: `power1_average` of the card | By hand, once per stage |
-| Command line start-up | `slatty library list` at 10,000 games ≤ 10 ms warm | `hyperfine` | By hand, when the command line changes |
-| Verifying a file | 1 GB in ≤ 0.45 s on four threads | `verifying_a_large_file` | By hand, when verification changes |
-| Bad input | Never a crash on a file or answer from outside (VDF, `appinfo.vdf`, GOG manifests, installers, archives) | Tests of hostile input; `cargo fuzz` from Stage 4 | `scripts/check.sh` (tests); fuzzing by hand and briefly in CI from Stage 4 |
-| Downloading a game (set 2026-11-05, not measured yet) | A GOG or Epic install takes ≥ 90 % of the rate of one plain download from the same server, with at most one core of CPU on average, unpacking and verifying included; at least as fast as the best rival: Heroic on the same build, run in turn; Steam by its share of its own servers' rate | A fake local server at a fixed rate; no account, no real download; the rivals with the owner's consent | By hand, when downloads change |
-| A cloud sync with nothing changed (set 2026-11-05, not measured yet) | Sends nothing, and ends in ≤ 50 ms off the network for 100 saves: it runs before each game | The tests' fake cloud | By hand, when the sync changes |
+| Budget | Target | Latest figure | Measured by | Checked in |
+|---|---|---|---|---|
+| Library shown after start | The first frame drawn with the library in (the probe's `shown`, the compositor's wait included; the owner's choice, 2026-11-05) ≤ 95 ms warm, ≤ 135 ms cold | 2026-11-10: 554 ms warm, 660 ms cold in a compositor without a screen; 461 to 724 ms warm on the desktop (2026-11-05). The library itself is in the state after 70 ms warm, 154 ms cold | `slatty-measure` ([testing.md](testing.md#the-application-at-10000-games)) | By hand, when start-up changes |
+| Scrolling the grid | No frame missed at 240 Hz: p99 of the time between frames ≤ 5 ms, none above 6.25 ms (1.5 refresh intervals) | 2026-11-05: p50 5.1 ms, p99 37 to 51 ms, max 71 ms | `slatty-measure desktop`, 1,200 frames | By hand, when the library or the grid changes |
+| Everything that moves, on uwui (Stage 5) | No refresh missed: scrolling, pages, drawers, the cover that flies to its page, the couch mode's focus; counted from the compositor's presentation feedback, variable refresh off | Not built | The port's probe | By hand, when motion changes |
+| Input to photon, on uwui (Stage 5) | Equal to uwui's blank window at the 99th percentile, within a tolerance and a sample count set at the first measure; desktop and couch mode | Not built | The light sensor's bench (SlimeEngine's Stage 6e) | By hand, once per stage |
+| Launching a game (set 2026-11-08, not measured yet) | Slatty's own cost above `umu-run` on the same game and Proton, isolation apart, at most a third of the best of Steam and Heroic; isolation within a budget of its own, its runtime copied once per version | Not measured | Launches timed from outside, to the game's first frame | By hand, when launches change |
+| While a game runs (set 2026-11-08) | A blank window's video memory, a few tens of MB resident, no wake-up but the session's events; at most a third of the best rival's own cost | Not measured | `slatty-measure`, with a fake game | By hand, when sessions change |
+| Back from a game (set 2026-11-08) | Slatty shown again within 100 ms of the game's end, the library in place and its first screen's covers shown | Not measured | As above | As above |
+| Download controls (set 2026-11-08) | A speed cap held within 5 % over a stated window; Slatty says why each waiting download waits | Not built | A fake local server | By hand, when downloads change |
+| At 100,000 games (set 2026-11-08) | Lists made again, start and memory: figures set at Stage 5 by measure, on a fake profile of 100,000 games | Not measured | `library_at_10000_games` and `slatty-measure`, on that profile | By hand, at Stage 5 |
+| `view` at 10,000 games | p99 ≤ 0.5 ms, library and Achievements | 2026-10-10: library 0.13 ms, Achievements 0.16 ms | `library_at_10000_games` | By hand; in CI from Stage 4 |
+| Lists made again | ≤ 2.5 ms on the desktop, ≤ 3.5 ms in the couch mode | 1.8 to 2.0 ms on the desktop (2026-10-10), 3 ms in the couch mode (2026-10-13) | `library_at_10000_games` | As above |
+| A couch mode move | Shown in the next frame: message and view ≤ 0.1 ms | 2026-10-13: 7.5 µs, its view 5 to 8 µs | `library_at_10000_games` | As above |
+| At rest | No frame drawn, 0 CPU ticks, 0 wake-ups of Slatty's own in 60 s | 2026-11-10: 0 frames, 0 ticks, 120 wake-ups | `slatty-measure headless`: the probe's frames, `/proc/<pid>/stat`, context switches of every thread, voluntary and not (set 2026-11-05) | By hand, at each milestone that touches the interface or a background task |
+| Memory | ≤ 140 MB resident with every cover in; ≤ 200 MB after 200 game pages with key art | 2026-11-10: 153 MB; 223 MB after 200 game pages | `slatty-measure headless`: `VmRSS` in `/proc/<pid>/status` | By hand, when images change |
+| Video memory (set 2026-11-05) | ≤ 256 MB with every cover in, after scrolling the whole grid, and after 200 game pages with key art | 2026-11-10: 301 MB; 443 MB after scrolling; 387 MB after 200 game pages | `slatty-measure headless`: `drm-memory-vram` in `/proc/<pid>/fdinfo` | As above |
+| GPU power at rest | No more than the desktop without Slatty | 2026-11-05: 35 W, as without Slatty | `slatty-measure desktop`: `power1_average` of the card | By hand, once per stage |
+| Command line start-up | `slatty library list` at 10,000 games ≤ 10 ms warm | Not recorded | `hyperfine` | By hand, when the command line changes |
+| Verifying a file | 1 GB in ≤ 0.45 s on four threads | 2026-10-10: 0.37 to 0.44 s | `verifying_a_large_file` | By hand, when verification changes |
+| Bad input | Never a crash on a file or answer from outside (VDF, `appinfo.vdf`, GOG manifests, installers, archives) | The tests pass; no fuzzing yet | Tests of hostile input; `cargo fuzz` from Stage 4 | `scripts/check.sh` (tests); fuzzing by hand and briefly in CI from Stage 4 |
+| Downloading a game (set 2026-11-05, not measured yet) | A GOG or Epic install takes ≥ 90 % of the rate of one plain download from the same server, with at most one core of CPU on average, unpacking and verifying included; at least as fast as the best rival: Heroic on the same build, run in turn; Steam by its share of its own servers' rate | Not measured | A fake local server at a fixed rate; no account, no real download; the rivals with the owner's consent | By hand, when downloads change |
+| A cloud sync with nothing changed (set 2026-11-05, not measured yet) | Sends nothing, and ends in ≤ 50 ms off the network for 100 saves: it runs before each game | Not measured | The tests' fake cloud | By hand, when the sync changes |
 
 On uwui, where a line of the screen of reference "Slatty's library" is stricter than a budget
 above, that line is the budget: today gThumb's 4.19 ms at p99 while scrolling, and its 149.9 to
@@ -128,10 +131,12 @@ above, that line is the budget: today gThumb's 4.19 ms at p99 while scrolling, a
 
 Iteration, set by the owner on 2026-11-05: a CI run ≤ 20 min; `scripts/check.sh` ≤ 10 min warm on
 the high tier; `cargo test -p slatty-core` ≤ 1 min. Measured from GitHub's run times and `time`;
-checked at each change to CI or to the checks. Compiling, set 2026-11-08: uwui's budgets for an
+checked at each change to CI or to the checks. The latest, 2026-11-05: a warm CI run 9 min 13 s, all of
+it the Nix package's, 18 min 55 s with a cold cache, 20 min 35 s once on 2026-11-11; `scripts/check.sh` 5 min 29 s warm;
+the core's tests 24 s after a change. Compiling, set 2026-11-08: uwui's budgets for an
 application once SlimeEngine's M6d.10 sets them, a change of the interface seen within 2 s already
-among them; Slatty's present build times measured during the pause, as a floor, once the owner
-agrees.
+among them; Slatty's present build times measured during the pause, as a floor, once a
+machine is at rest.
 
 Saves, set 2026-11-08: a bench in CI interrupts every sync and every save written at each step (the
 process killed, power cut through a file-system fault layer, a full disk, the network cut, two
@@ -204,7 +209,8 @@ alone ([ADR-0036](adr/0036-slattys-bar-against-the-market.md)).
 
 ### Open
 
-Each is decided by an ADR at the stage where it becomes necessary, not earlier.
+Each is decided at the stage where it becomes necessary, not earlier, and written on its topic's page of
+[rules](rules/README.md).
 
 | Topic | Candidates | Decide at |
 |---|---|---|
@@ -239,9 +245,9 @@ pause; Stages 5, 6 and 8; the rest of Stage 3; Stages 4, 10, 9 and 11
 ([ADR-0025](adr/0025-paused-after-m3-3-until-slime-ui.md),
 [ADR-0034](adr/0034-what-slatty-is-to-become.md)). Stage 7 is folded into Stage 5.
 
-The pause lasts until Slatty's turn in uwui's first stage
-([ADR-0030](adr/0030-ported-second-onto-uwui.md),
-[SlimeEngine's ADR-0206](https://github.com/HoneySlatt/SlimeEngine/blob/main/docs/adr/0206-slatty-ported-again-the-daw-later.md)).
+The pause lasts until Slatty's turn, in
+[uwui's Stage 3](https://github.com/Slime-Corp/uwui/blob/main/docs/ROADMAP.md)
+([ADR-0030](adr/0030-ported-second-onto-uwui.md) placed it in uwui's first; the owner has moved it since).
 Only M3.3's check on Windows, M5.0, Iced's figures measured again
 ([ADR-0031](adr/0031-iceds-figures-measured-again-during-the-pause.md)), and M5.1 to M5.4, two
 problems of data, the compatibility of stored formats and a watch for new versions
@@ -293,23 +299,24 @@ unchanged.
 - Wine without Proton for the games Slatty installs (it exists for imported games);
 - the parsers of outside data (Steam's VDF and `appinfo.vdf`, GOG's manifests, Linux installers,
   archives) fuzzed with `cargo fuzz`, from a nightly toolchain in the development shell, decided
-  in an ADR; with the same toolchain, Miri run on the tests of `unsafe` code it can run, those it
+  then; with the same toolchain, Miri run on the tests of `unsafe` code it can run, those it
   cannot listed with the reason (the owner's decision, 2026-11-05);
 - the budgets `library_at_10000_games` measures checked by `scripts/check.sh` in CI, with limits
   for CI's machines written in the quality bar;
 - an open, documented export of the library, and existing installs adopted from Lutris and
   Minigalaxy, beside Heroic's import;
-- emulated games' metadata fetched once turned on, an optional piece, from a source decided by an
-  ADR ([ADR-0036](adr/0036-slattys-bar-against-the-market.md)).
+- emulated games' metadata fetched once turned on, an optional piece, from a source to be
+  decided ([ADR-0036](adr/0036-slattys-bar-against-the-market.md)).
 
 **Exit.** The parsers fuzzed and the budgets checked in CI, and Slatty installed and run from a
 distribution's own package, recorded in [compatibility.md](compatibility.md).
 
 ### Stage 5 — The interface on uwui, Windows included → 0.3
 
-**Goal.** Slatty's interface drawn by uwui, on Linux and on Windows, as one of the programs of
-uwui's first stage ([ADR-0030](adr/0030-ported-second-onto-uwui.md),
-[ADR-0034](adr/0034-what-slatty-is-to-become.md)). Starts when uwui's plan opens Slatty's port.
+**Goal.** Slatty's interface drawn by uwui, on Linux and on Windows
+([ADR-0030](adr/0030-ported-second-onto-uwui.md), [ADR-0034](adr/0034-what-slatty-is-to-become.md)).
+Starts when uwui's plan opens Slatty's port, in its Stage 3; what it starts from is in
+[plan/stage-5.md](plan/stage-5.md).
 0.3 is released for Linux once the exit holds, on a pinned revision of uwui, without waiting for
 the API to be declared stable; Windows' first release is Stage 3's, 0.6.
 
@@ -391,7 +398,7 @@ port, through uwui's translation, whose files are the way for others to add a la
 **Goal.** A game played on the computer goes on on the Deck, whatever its store.
 
 - Games without a store's cloud synced through the person's storage, a folder or a WebDAV server,
-  in a format decided by an ADR, with the rules of [cloud-saves.md](cloud-saves.md).
+  in a format to be decided, with the rules of [cloud-saves.md](cloud-saves.md).
 - Save locations from Ludusavi's manifest, once turned on, or chosen by hand.
 - Each game's save history shown, an older version brought back in one gesture.
 - Play time per game, sessions and simple statistics, followed between devices.
@@ -439,7 +446,7 @@ turned the mods off, its files verified unchanged, recorded in [compatibility.md
 **Goal.** Saves and play time exchanged between the computer and the Deck directly, on the local
 network, without a storage between them.
 
-- The pairing and trust, shared with Opium Connect, decided by an ADR.
+- The pairing and trust, shared with Opium Connect, to be decided.
 
 **Exit.** Two devices paired, a save exchanged both ways, every case tested.
 

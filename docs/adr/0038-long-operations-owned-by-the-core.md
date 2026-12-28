@@ -17,7 +17,7 @@ and [uwui-needs.md](../uwui-needs.md#checked-against-signals) says "Work that mu
 a download started from the couch mode, belongs to the core, not to the page's scope".
 
 An audit of the architecture on 2026-11-17
-([audits/2026-11-17-architecture.md](../audits/2026-11-17-architecture.md)) read how the long
+([audits/2026-11-17-architecture.md](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/audits/2026-11-17-architecture.md)) read how the long
 operations work today, at commit `3d9c028`:
 
 - **What starts is decided in the interface's state.** `App` has 116 public fields. What downloads

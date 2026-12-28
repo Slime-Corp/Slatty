@@ -101,7 +101,7 @@ into `%USERPROFILE%\Games\GOG`.
 | 2026-11-05 | Setup refused (`setup --force`) | Fixed | After the refused prompt the setup said that a step failed, then "Setup done (1 step(s))": it now ends on "the setup did not finish", with a failing exit status. Not checked again on Windows. `launch --no-setup` started the game without asking |
 | 2026-11-05 | Exit codes in messages | Fixed | Shown as `Some(2)`; now `code 2` (`session::tests::an_exit_code_reads_as_a_number`). Not checked again on Windows |
 | 2026-11-05 | Cloud saves: status, sync, a change made elsewhere | OK | The folder found in `%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight`; a sync with nothing to do (10 files unchanged); a change made elsewhere downloaded |
-| 2026-11-05 | Cloud saves, a launch right after a sync | Fails | The launch's sync downloaded all 10 files (0 uploaded, 10 downloaded) just after `slatty cloud sync` found them unchanged. Why is not known yet; whether the local copies were backed up first, as Slatty does before replacing a save, was not checked |
+| 2026-11-05 | Cloud saves, a launch right after a sync | Fails | The launch's sync downloaded all 10 files (0 uploaded, 10 downloaded) just after `slatty cloud sync` found them unchanged. Why is not known yet; whether the local copies were backed up first, as Slatty does before replacing a save, was not checked. The likely cause was fixed on 2026-12-14 ([M3.3](plan/m3.3.md)) |
 | 2026-11-05 | Verify, repair, uninstall | OK | A damaged `System.Console.dll` found and repaired; files added to the folder kept by the uninstall. `verify` ended with a success status with files damaged: it now fails then, not checked again on Windows |
 | 2026-11-05 | Linux's features refused | OK | `isolation --on` and `proton list`: "not available on Windows", exit status 1 |
 
@@ -182,6 +182,7 @@ and details were not recorded.
 
 **Couch mode**
 
-- A Steam Deck: started from Steam, and by itself in Game Mode (gamescope).
+- A Steam Deck: started from Steam, and by itself in Game Mode (gamescope), and there **Sign-in without the
+  keyring**, made because Game Mode could not unlock it.
 - A television: the layout made for 1920×1080 filling a 4K screen, covers and key art copied at
   the size drawn. It was only drawn at 3840×2160 in a headless Wayland compositor.
