@@ -44,7 +44,9 @@ the core's tests under Wine), the Nix package and the documents: their links, th
 reads at each session, `AGENTS.md` and `docs/PLAN.md`. The documents' part needs `python3`, which the
 Nix shell does not bring: nearly every Linux system has it. CI (`.github/workflows/ci.yml`) runs the
 four parts unchanged, each in a job of its own, at the same time; a push that changes only Markdown
-files runs the documents' part alone.
+files runs the documents' part alone. `--fast` runs the documents, the format, the lints and the tests, in
+about a minute once the code was built. It leaves to CI the lints of the measuring probe, the code's
+documentation, `cargo deny`, the build, Windows and the Nix package.
 It runs on every push to `main` and every pull request, and every Monday at 06:41 UTC even without
 a push, so that new advisories against the dependencies and changes to the CI's environment show
 while the project is at rest; a push cancels the run in progress. `gh workflow run ci.yml` (or the

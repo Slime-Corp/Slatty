@@ -5,8 +5,9 @@
     scripts/rules.py             checks each page (scripts/check.sh docs)
 
 The check refuses a page of another form than docs/rules/README.md gives, too long, or citing between
-backticks a path or a name of the code that is gone; what `## Not built yet` cites need not exist.
-Whether a rule is true, only a reader can tell.
+backticks a path or a name of the code that is gone; what `## Not built yet` cites need not exist. Of
+`module::name` it looks for the last word alone, in any file but the documents and these scripts: a name
+moved to another module passes. Whether a rule is true, only a reader can tell.
 """
 
 import os
@@ -20,8 +21,10 @@ PAGES = ROOT / "docs" / "rules"
 MOST_WORDS = 1000
 CITED = re.compile(r"`([^`]+)`")
 PATH = re.compile(r"(?:crates|docs|scripts|packaging|\.github)/[\w./-]+")
-# What only code is called: `fsutil::write_atomic`, `check_owned_id`, `cut_power()`.
+# What only code is called: `module::name`, `a_name`, `AType`, `name()`.
 NAME = re.compile(r"(?:\w+::)*(\w+)(?:\(\))?")
+CODE = re.compile(r"::|_|\(\)|[a-z][A-Z]")
+NOT_BUILT = re.compile(r"^## Not built yet\n.*?(?=^## |\Z)", re.MULTILINE | re.DOTALL)
 
 
 def concerned(page):
@@ -52,12 +55,12 @@ def faults(page, files, words):
     if count > MOST_WORDS:
         found.append(f"{count} words, over {MOST_WORDS}: cut it by question")
     about = concerned(page)
-    for cited in dict.fromkeys(about + CITED.findall(page.split("\n## Not built yet\n")[0])):
+    for cited in dict.fromkeys(about + CITED.findall(NOT_BUILT.sub("", page))):
         name = NAME.fullmatch(cited)
         if cited in about or PATH.fullmatch(cited):
             gone = not any(PurePosixPath(file).is_relative_to(cited) for file in files)
         else:
-            gone = name and re.search(r"::|_|\(\)", cited) and name[1] not in words
+            gone = name and CODE.search(cited) and name[1] not in words
         if gone:
             found.append(f"`{cited}` is gone: correct the rule, or say that it is not built yet")
     return found
@@ -82,10 +85,11 @@ def check():
     files = [file for file in files if (ROOT / file).is_file()]
     words = set()
     for file in files:
-        # A name that only documents hold is gone; so is one that only these scripts' tests make up.
-        if not file.endswith((".md", "test_rules.py")):
+        # A name that only documents hold is gone; so is one that only these scripts give as an example.
+        if not file.endswith((".md", "scripts/rules.py", "scripts/test_rules.py")):
             words.update(re.findall(r"\w+", (ROOT / file).read_text(errors="ignore")))
-    failed = [f"{page.relative_to(ROOT)}: {fault}" for page, text in pages().items() for fault in faults(text, files, words)]
+    failed = [] if pages() else ["docs/rules holds no page"]
+    failed += [f"{page.relative_to(ROOT)}: {fault}" for page, text in pages().items() for fault in faults(text, files, words)]
     sys.exit("\n".join(failed) or None)
 
 

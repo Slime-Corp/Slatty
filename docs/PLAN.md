@@ -13,8 +13,8 @@ before it. No milestone is open.
 What a session may do meanwhile:
 
 - fix a bug or a vulnerability, or do what the owner asks. In the interface, drawn by Iced, fixes only:
-  the one feature allowed during the pause, the
-  [launch variables](adr/0044-launch-environment.md), is done;
+  the one feature the owner allowed during the pause, the
+  [launch variables](adr/0044-launch-environment.md), is done, and another would need such a decision;
 - keep the toolchain: Rust 1.90 is the minimum declared, and the newest stable release is taken when
   Stage 5 starts ([ADR-0039](adr/0039-rust-toolchain-review-at-resumption.md)). Updates of crates that fix
   an advisory do not wait;

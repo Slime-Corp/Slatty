@@ -88,7 +88,7 @@ The lowest is the owner's laptop, the same machine as uwui's and Opium's lowest 
 
 | Tier | Reference machine | Display | Measured |
 |---|---|---|---|
-| Lowest | The owner's laptop: AMD Athlon Silver 3050U (2 cores, 2 threads), its Radeon Vega, 4 GB of memory in one channel shared with the GPU, about 3.25 GB left to programs; Linux. Its storage and Vulkan driver are not yet read; the cold start's budget on a hard disk is measured once a hard disk is at hand; Windows on this tier is not measured | Assumed 1920×1080 at 60 Hz, scale 1; read before its figures are set | No; measured and met as Stage 5's exit |
+| Lowest | The owner's laptop: AMD Athlon Silver 3050U (2 cores, 2 threads), its Radeon Vega, 4 GB of memory at 2,400 MT/s in one channel shared with the GPU, about 3.25 GB left to programs; Linux. Its storage and Vulkan driver are not yet read; the cold start's budget on a hard disk is measured once a hard disk is at hand; Windows on this tier is not measured | Assumed 1920×1080 at 60 Hz, scale 1; read before its figures are set | No; measured and met as Stage 5's exit |
 | Middle | The owner's Steam Deck OLED (Stage 6): Zen 2, 4 cores; RDNA 2; 16 GB; its own storage | 1280×800 at 90 Hz, HDR | No; its budgets are set at Stage 6, the lowest tier's apply until then |
 | High | The owner's desktop since 2026-12-18: Ryzen 7 7800X3D (8 cores, 16 threads), Radeon RX 9070 XT (RDNA 4, 16 GB), 32 GB of memory, its speed not yet read; NVMe. The figures before that date come from the former one, a Ryzen 7 5800X with a Radeon RX 6900 XT ([ADR-0043](adr/0043-a-new-machine-for-the-high-tier.md)) | 3840×2160 at 240 Hz, scale 1.5 | Not yet on this machine: Iced is measured again at the resumption |
 
@@ -102,7 +102,7 @@ is in [testing.md](testing.md#the-application-at-10000-games).
 
 | Budget | Target | Latest figure | Measured by | Checked in |
 |---|---|---|---|---|
-| Library shown after start | The first frame drawn with the library in (the probe's `shown`, the compositor's wait included; the owner's choice, 2026-11-05) ≤ 95 ms warm, ≤ 135 ms cold | 2026-11-05: 530 ms warm, 627 ms cold in a compositor without a screen; 461 to 724 ms warm on the desktop. The library itself is in the state after 70 ms warm, 155 ms cold | `slatty-measure` ([testing.md](testing.md#the-application-at-10000-games)) | By hand, when start-up changes |
+| Library shown after start | The first frame drawn with the library in (the probe's `shown`, the compositor's wait included; the owner's choice, 2026-11-05) ≤ 95 ms warm, ≤ 135 ms cold | 2026-11-10: 554 ms warm, 660 ms cold in a compositor without a screen; 461 to 724 ms warm on the desktop (2026-11-05). The library itself is in the state after 70 ms warm, 154 ms cold | `slatty-measure` ([testing.md](testing.md#the-application-at-10000-games)) | By hand, when start-up changes |
 | Scrolling the grid | No frame missed at 240 Hz: p99 of the time between frames ≤ 5 ms, none above 6.25 ms (1.5 refresh intervals) | 2026-11-05: p50 5.1 ms, p99 37 to 51 ms, max 71 ms | `slatty-measure desktop`, 1,200 frames | By hand, when the library or the grid changes |
 | Everything that moves, on uwui (Stage 5) | No refresh missed: scrolling, pages, drawers, the cover that flies to its page, the couch mode's focus; counted from the compositor's presentation feedback, variable refresh off | Not built | The port's probe | By hand, when motion changes |
 | Input to photon, on uwui (Stage 5) | Equal to uwui's blank window at the 99th percentile, within a tolerance and a sample count set at the first measure; desktop and couch mode | Not built | The light sensor's bench (SlimeEngine's Stage 6e) | By hand, once per stage |
@@ -132,11 +132,11 @@ above, that line is the budget: today gThumb's 4.19 ms at p99 while scrolling, a
 Iteration, set by the owner on 2026-11-05: a CI run ≤ 20 min; `scripts/check.sh` ≤ 10 min warm on
 the high tier; `cargo test -p slatty-core` ≤ 1 min. Measured from GitHub's run times and `time`;
 checked at each change to CI or to the checks. The latest, 2026-11-05: a warm CI run 9 min 13 s, all of
-it the Nix package's, up to 20 min 35 s with a cold cache (2026-11-11); `scripts/check.sh` 5 min 29 s warm;
+it the Nix package's, 18 min 55 s with a cold cache, 20 min 35 s once on 2026-11-11; `scripts/check.sh` 5 min 29 s warm;
 the core's tests 24 s after a change. Compiling, set 2026-11-08: uwui's budgets for an
 application once SlimeEngine's M6d.10 sets them, a change of the interface seen within 2 s already
-among them; Slatty's present build times measured during the pause, as a floor, once the owner
-agrees.
+among them; Slatty's present build times measured during the pause, as a floor, once a
+machine is at rest.
 
 Saves, set 2026-11-08: a bench in CI interrupts every sync and every save written at each step (the
 process killed, power cut through a file-system fault layer, a full disk, the network cut, two

@@ -2,7 +2,7 @@
 # pull request and once a week, in the same Nix shell that the agents use: scripts/check.sh,
 # unchanged, one of its parts per job, the jobs at the same time, so that a run stays within its
 # 20 minutes (ADR-0026). A push that changes only Markdown files since the last run that passed
-# checks the links alone (ADR-0033). Windows is checked there by building for it from Linux and running the
+# checks the documents alone (ADR-0033). Windows is checked there by building for it from Linux and running the
 # core's tests under Wine (ADR-0022). Actions are pinned to commit SHAs, with the release they
 # correspond to in a comment.
 name: CI
@@ -63,7 +63,7 @@ jobs:
           fi
           echo "code=$code" | tee -a "$GITHUB_OUTPUT"
 
-  # The links between Markdown files, in every run.
+  # The documents: their links, the pages of rules, in every run.
   docs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

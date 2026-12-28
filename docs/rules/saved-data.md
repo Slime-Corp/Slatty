@@ -21,7 +21,8 @@ What may not be lost: a person's saves, and what Slatty cannot fetch again.
 - **A deletion needs the person's permission,** given for that sync or by choosing the side where the file
   is gone. A folder that looks wrong (missing, empty, moved, made again) blocks deletions even then.
 - **Nothing is sent when the end of a game's session is uncertain.**
-- **The history moves only for a file really transferred,** or found the same on both sides, and is the
+- **The history moves only for a file really transferred,** or found by its content to be in sync: the same
+  on both sides, or in the cloud what the last sync left, whose new hash is then noted. It is the
   account's alone.
 - **A new case gets a test,** and its line in cloud-saves.md.
 
@@ -60,12 +61,12 @@ of them the owner's.
 
 ## Not built yet
 
-- **A copy of the database before it migrates,** with the first migration to come: whole and consistent
+- **A copy of the database before it migrates** (owner), with the first migration to come: whole and consistent
   (`VACUUM INTO`), readable by the user alone, under `<data>/backups/state/`, named after the version it
   holds; the three highest versions kept. If the copy fails, Slatty does not migrate, does not start, and
   says why. The [user guide](../user-guide.md) then gets the steps to go back to an older version. Until
   then nothing is copied: a migration does not ship without it.
-- **One entry that cannot be read never hides the others:** that game alone is shown as unreadable, and
+- **One entry that cannot be read never hides the others** (owner): that game alone is shown as unreadable, and
   kept; while there is one, what deletes or reuses what no game seems to use refuses. It comes with the
   first change that needs it. Until then one bad row stops the whole library from being read.
 - **Saves synchronised through a storage of the person's own** (owner), at Stage 8. The bench that

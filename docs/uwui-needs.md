@@ -224,7 +224,7 @@ next frame, and its input to photon against Steam's Game Mode.
 
 ## What Stage 5 needs first
 
-Slatty's port starts when uwui's first stage opens it. Every need marked *indispensable: Stage 5*
+Slatty's port starts when uwui's Stage 3 opens it. Every need marked *indispensable: Stage 5*
 must exist then, or be built in uwui during the port, under uwui's rule that a need enters it only
 if it is general. Those that matter most to the order of uwui's work:
 

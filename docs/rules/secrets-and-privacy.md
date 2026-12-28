@@ -6,7 +6,10 @@ Concerns: `SECURITY.md`, `crates/core/src/credentials.rs`, `crates/core/src/acco
 `crates/core/src/platform.rs`, `crates/core/src/comet.rs`, `crates/core/src/epic`,
 `crates/core/src/steam/web.rs`, `crates/core/src/steamgriddb.rs`, `crates/core/src/umu.rs`,
 `crates/core/src/protons.rs`, `crates/core/src/settings.rs`, `crates/cli/src/auth.rs`,
-`crates/app/src/login.rs`, `crates/app/src/work.rs`
+`crates/app/src/login.rs`, `crates/app/src/work.rs`, `crates/cli/src/main.rs`,
+`crates/gui/src/main.rs`, `crates/core/src/library.rs`, `crates/core/src/playtime.rs`,
+`crates/core/src/achievements.rs`, `crates/core/src/overview.rs`, `crates/core/src/offline.rs`,
+`crates/core/src/installer/plan.rs`
 
 Where sessions and keys may be, who may be asked what, and what a person is told of it. A *secret* is
 a GOG or Epic session, or an API key (SteamGridDB's, Steam's). [SECURITY.md](../../SECURITY.md) tells

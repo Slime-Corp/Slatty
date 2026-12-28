@@ -12,7 +12,7 @@
 #            words, docs/PLAN.md within 1,500 words. A push to main that changes only Markdown
 #            files runs this part alone in CI (ADR-0033).
 # Before any part, it checks that CI runs every part. With no argument it runs every part in turn:
-# what to run before a push. `scripts/check.sh windows` runs one part. `scripts/check.sh --fast` runs
+# as CI does after each push. `scripts/check.sh windows` runs one part. `scripts/check.sh --fast` runs
 # what takes about a minute once the code was built, and names what it skipped: for use while working
 # and before a commit, never enough to call the work done. CI runs each part in a job
 # of its own, at the same time (.github/workflows/ci.yml, ADR-0026), inside the Nix development

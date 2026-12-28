@@ -19,7 +19,7 @@ change that first touches a topic without one writes it.
 Replaced by a page: 0002 and 0032 by [outside-knowledge.md](../rules/outside-knowledge.md); 0003, 0012 and
 0045 by [saved-data.md](../rules/saved-data.md); 0004, 0005, 0006, 0014, 0037 and 0040 by
 [secrets-and-privacy.md](../rules/secrets-and-privacy.md); 0007, 0029 and 0046 by
-[game-files.md](../rules/game-files.md). 0019 was superseded by 0038.
+[game-files.md](../rules/game-files.md). 0019 was superseded by 0038; 0042 was withdrawn.
 
 One order changed since: 0030 has Slatty ported second onto uwui, in uwui's first stage. It is now ported
 in uwui's Stage 3 ([PLAN](../PLAN.md)). The rest of 0030 holds.

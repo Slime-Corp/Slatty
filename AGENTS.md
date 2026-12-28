@@ -15,7 +15,8 @@ Rules for AI agents working on Slatty. [CONTRIBUTING.md](CONTRIBUTING.md) applie
 ## Read
 
 - First, [docs/PLAN.md](docs/PLAN.md): what is being done, and what may be done meanwhile.
-- Before touching a file, the pages of rules it falls under: `python3 scripts/rules.py <path>`. A topic without
+- Before touching a file, the pages of rules it falls under: `python3 scripts/rules.py <path>`, and those of
+  the topics that the change brings, such as privacy for a new web site. A topic without
   a page is ruled by the ADRs that [docs/adr/README.md](docs/adr/README.md) names; the others are history.
 - Before `crates/core/src/cloud`: [docs/cloud-saves.md](docs/cloud-saves.md). Before launches, Comet, the
   environment or the tests that run Proton: the
@@ -65,7 +66,8 @@ and the tests that need real Proton, Comet or bubblewrap: run those of the area 
 - **The library stays fluid at 10,000 games:** a change to the library or the Achievements page is measured
   with `library_at_10000_games` against a 16 ms frame, never on a small library, and scrolling in the real
   application ([how](docs/ARCHITECTURE.md#staying-fluid-at-10000-games)).
-- **What differs by platform** lives in the core's `platform` module.
+- **On uwui, the interface holds no line for one platform:** what differs lives in the core's `platform`
+  module.
 - **What someone else will meet is tested:** new behaviour where practical, always what writes or deletes a
   person's data. A bug fix starts with a failing test.
 - **Edit Rust with an editor tool,** never with `sed` or `perl`.
@@ -82,6 +84,6 @@ and the tests that need real Proton, Comet or bubblewrap: run those of the area 
 
 ## Stop and ask
 
-Before a decision that is the owner's and that no rule covers, a request that goes against the roadmap or a
-rule marked `(owner)`, a plan that turns out wrong, a milestone larger than expected, or a task that needs
+Before a decision that is the owner's and that no rule covers, a request that goes against the roadmap, a
+rule marked `(owner)` or an ADR still in force, a plan that turns out wrong, a milestone larger than expected, or a task that needs
 something out of its scope. Never work around a problem to go on.

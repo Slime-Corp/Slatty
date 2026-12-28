@@ -45,11 +45,12 @@ removed when it is paid; the current stage's plan is in [PLAN.md](PLAN.md).
 - **Scrolling stalls on each new row of covers**
   ([quality bar](ROADMAP.md#quality-bar)): a
   frame of about 30 ms each time, for a reason not yet found, and the median frame misses 240 Hz
-  too. For uwui's port.
+  too. `view` took 0.62 ms at the median meanwhile, against 0.17 ms in October; why is not known.
+  For uwui's port.
 - **Memory over its budgets**
   ([quality bar](ROADMAP.md#quality-bar)): resident
   memory with every cover in and after 200 game pages; video memory at all three points (about
-  300 MB, 452 MB and 388 MB, against 256 MB). For uwui's port.
+  300 MB, 443 MB and 387 MB, against 256 MB). For uwui's port.
 - **The Nix package sets the CI's pace**: CI runs `scripts/check.sh` in three parts at once, with
   a Cargo cache ([ADR-0026](adr/0026-ci-runs-the-checks-in-three-parts-at-once.md)), and a warm
   run took 9 min 13 s, within its 20 minutes, the package's 9 minutes being all of it, as no Cargo
@@ -110,14 +111,15 @@ removed when it is paid; the current stage's plan is in [PLAN.md](PLAN.md).
   back the older save, the newer one going to the backups
   ([cloud-saves.md](cloud-saves.md#known-limits)). Comparing contents in a check costs a download
   per file; whether to pay it is the owner's decision.
-- **Opening the database gives up after 5 seconds of a busy database** (`Db::init`): on
-  2026-12-13, under a load average near 50 (other builds), `processes_opening_a_database_at_once_both_get_it`
+- **Opening the database gives up after 5 seconds of a busy database** (`Db::init`): on 2026-12-13,
+  under a load average near 50 (other builds), `processes_opening_a_database_at_once_both_get_it`
   failed once with "database is locked" in `scripts/check.sh`, and passed alone three times. On
   2026-12-24 it failed in three runs, one under Wine, and passed in seven, while other builds and a
   collection of the Nix store kept programs waiting for the disk over a quarter of the time
-  (`/proc/pressure/io`): each migration waits for the disk, so the slow disk is the likely cause. A
-  person's loaded machine, starting the interface and the command line at once, could meet it.
-  Not investigated: whether to wait longer, or retry, is to be measured first.
+  (`/proc/pressure/io`). On 2026-12-28 it failed in two runs of three, at a load average near 50: each
+  migration waits for the disk, so the slow disk is the likely cause. A person's loaded machine,
+  starting the interface and the command line at once, could meet it. Not investigated: whether to
+  wait longer, or retry, is to be measured first.
 - **Saves are not proven against cuts**: no bench interrupts a sync at each step, and the tests
   inject a full disk only into installs. GOG's and Epic's clouds take no conditional upload, so two
   devices syncing at once can overwrite each other within a window not yet measured
@@ -141,7 +143,8 @@ removed when it is paid; the current stage's plan is in [PLAN.md](PLAN.md).
   gamepad events ([SECURITY.md](../SECURITY.md#games-and-isolation)). A fixed `/dev` would lose
   gamepads plugged in during play, and read-only input devices their rumble; no fix is planned.
 - **Slatty's build times are not measured**: the floor for uwui's budgets of compiling waits for
-  the owner's go ([ADR-0036](adr/0036-slattys-bar-against-the-market.md)).
+  a machine at rest; the owner gave their go on 2026-11-11
+  ([ADR-0036](adr/0036-slattys-bar-against-the-market.md)).
 - **The rivals are not measured**: Steam's and Heroic's launches, installs and cost during play,
   against which the lead of three times becomes figures
   ([quality bar](ROADMAP.md#quality-bar)).

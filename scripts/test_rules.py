@@ -41,6 +41,10 @@ class Check(unittest.TestCase):
         self.refused(PAGE.replace("docs/debt.md", "docs/gone.md"), "docs/gone.md")
         self.refused(PAGE.replace("write_atomic", "write_whole"), "fsutil::write_whole")
         self.refused(PAGE.replace("`docs/debt.md`", "`MIGRATIONS` and `OLD_STEPS`"), "OLD_STEPS")
+        self.refused(PAGE.replace("`docs/debt.md`", "`SyncTarget` and `SyncSource`"), "SyncSource")
+
+    def test_only_what_is_not_built_yet_may_cite_what_is_gone(self):
+        self.refused(PAGE + "\n## Tests\n\n- **Fakes.** `gone_fake`.\n", "gone_fake")
 
     def test_a_link_counts_no_words(self):
         link = "[a](" + "../x/" * rules.MOST_WORDS + ")"

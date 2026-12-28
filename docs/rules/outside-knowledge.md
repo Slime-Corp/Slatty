@@ -15,11 +15,11 @@ A guess taken for a fact ends in a lost save or a broken game.
   is "Implemented".
 - **Each behaviour of a store has its source** beside it on its integration page: a project, a capture, an
   observation with its date. What nobody knows is said to be unknown.
-- **A request, or an answer read otherwise, changes that page in the same commit.**
-- **A service on the network sits behind a trait, with a fake in memory** (`ContentSource`,
+- **A change to a request, or to how an answer is read, changes that page in the same commit.**
+- **A service on the network, whosever it is, sits behind a trait, with a fake in memory** (`ContentSource`,
   `CloudTransport`, `ChunkSource`…), so that tests ask for no account and no network. A new one does too.
 - **Checks on the real services use the commands that only read,** listed in
-  [CONTRIBUTING.md](../../CONTRIBUTING.md#real-accounts-and-installations); the others wait for the
+  [AGENTS.md](../../AGENTS.md#never-without-the-owners-go-asked-each-time); the others wait for the
   owner's go, each time.
 - **Test data is visibly fake:** `[FAKE]` titles, made-up ids; never a real account, token or save.
 - **Slatty is GPL-3.0-or-later** (owner), so that it can build on the code of heroic-gogdl and Heroic,

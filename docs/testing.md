@@ -214,6 +214,8 @@ Limits:
   as they come into view, as a person scrolling a library opened a moment ago.
 - A thread that ends during the 60 s of rest takes its wake-ups with it.
 - Input to visible response is not measured: Iced does not report it.
+- The fake profile holds no installed game, so its start hides what reading install records costs: about
+  0.1 ms for each game of 2,000 files, taken on a loaded machine (`reading_the_state_of_installed_files`).
 
 The simulator of the interface's tests rebuilds every widget each time, so it cannot show what Iced
 keeps between frames: scrolling is judged in the application itself. The latest figures

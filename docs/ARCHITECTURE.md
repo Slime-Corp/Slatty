@@ -417,7 +417,7 @@ A `Keeper` (`installer::keeper`) goes through the change with the files' state f
   the disks lack room for the new files and the copies.
 - `Keeper::keep` copies each of them to `backups/games/<id>/<time>/` right before it is replaced or
   deleted, not earlier: the person may change it until then. Whatever replaces or deletes a file of
-  an installed game calls it first.
+  an installed game calls it first, but an uninstall, which leaves such a file in place.
 - The state of the files found right or written is noted for the new record. A change that stops
   half-way saves what was noted so far, and its error carries the copies made (`Error::Copied`), for
   the front end to tell (`maintenance::stopped`). Code that acts on an error's kind looks at
