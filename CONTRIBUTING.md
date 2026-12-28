@@ -28,6 +28,7 @@ X11, Vulkan and libudev development files, umu-launcher and Comet on `PATH`, and
 ## Before sending a change
 
 ```sh
+scripts/check.sh --fast                   # while working and before a commit; it says what it skips
 scripts/check.sh                          # every check below and more, as CI runs it
 scripts/check.sh linux                    # one of its parts: linux, windows, package or docs
 cargo fmt

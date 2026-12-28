@@ -11,7 +11,9 @@
 #            docs/PLAN.md within 2,000. A push to main that changes only Markdown files runs this
 #            part alone in CI (ADR-0033).
 # Before any part, it checks that CI runs every part. With no argument it runs every part in turn:
-# what to run before a commit. `scripts/check.sh windows` runs one part. CI runs each part in a job
+# what to run before a push. `scripts/check.sh windows` runs one part. `scripts/check.sh --fast` runs
+# what takes about a minute once the code was built, and names what it skipped: for use while working
+# and before a commit, never enough to call the work done. CI runs each part in a job
 # of its own, at the same time (.github/workflows/ci.yml, ADR-0026), inside the Nix development
 # shell (flake.nix), which provides every tool the script calls:
 # `nix develop --no-update-lock-file --command scripts/check.sh <part>`. The dependency step needs
@@ -76,6 +78,23 @@ docs() {
   words_at_most docs/PLAN.md 2000
 }
 
+# What a commit can wait for: the documents and what `linux` finds soonest.
+fast() {
+  docs
+
+  step "format"
+  cargo fmt --all --check
+
+  step "lints"
+  cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  step "tests"
+  cargo test --workspace --locked
+
+  step "fast checks passed; skipped, and run by CI: the probe's lints, the code documentation," \
+    "cargo deny, the build, Windows and the Nix package"
+}
+
 # Fails when a file holds more words than its limit.
 words_at_most() {
   local words
@@ -87,13 +106,17 @@ words_at_most() {
   fi
 }
 
-if [[ $# -eq 0 ]]; then
+only_fast=false
+if [[ $# -eq 1 && $1 == --fast ]]; then
+  only_fast=true
+  shift
+elif [[ $# -eq 0 ]]; then
   set -- "${parts[@]}"
 fi
 # Every name is checked before any part runs, so that a mistyped one fails at once.
 for part in "$@"; do
   if [[ " ${parts[*]} " != *" $part "* ]]; then
-    echo "unknown part: $part (the parts: ${parts[*]})" >&2
+    echo "unknown part: $part (the parts: ${parts[*]}; or --fast, alone)" >&2
     exit 2
   fi
 done
@@ -113,6 +136,10 @@ if ! grep -qF "scripts/check.sh docs" .github/workflows/ci.yml; then
   exit 1
 fi
 
+if $only_fast; then
+  fast
+  exit
+fi
 for part in "$@"; do
   "$part"
 done
