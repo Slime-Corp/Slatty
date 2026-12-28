@@ -34,7 +34,7 @@ above all ADR-0181, the framework's scope:
 - Each runs on uwui at least as well as on its present framework, on figures measured first. For
   Slatty, those of SlimeEngine's ADR-0170, measured with Iced: 10,000 games shown in 86 to 91 ms,
   scrolling at 4.15 ms a frame by median with no frame over 16.7 ms, no CPU time at rest, 116 to
-  135 MB of memory ([measurements.md](../measurements.md)).
+  135 MB of memory ([measurements.md](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/measurements.md)).
 - uwui is embedded in a host and never owns the loop. On the desktop a host on winit, which uwui
   provides, runs the whole program. A project's logic never depends on uwui.
 - Its targets: the desktop on Linux and Windows, Android, the web in a canvas; macOS and iOS within

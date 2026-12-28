@@ -11,7 +11,7 @@
 
 Slatty's port onto uwui must run at least as well as Iced, on figures measured first
 ([ADR-0030](0030-ported-second-onto-uwui.md)). The figures that SlimeEngine's planning holds are
-those of [measurements.md](../measurements.md#the-application-at-10000-games-2026-10-10-to-2026-10-12),
+those of [measurements.md](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/measurements.md#the-application-at-10000-games-2026-10-10-to-2026-10-12),
 and they have three weaknesses:
 
 - They were taken from 2026-10-10 to 2026-10-12, under niri. The owner's desktop now runs another
@@ -29,7 +29,7 @@ during the pause.
 
 **One milestone runs during the pause, M5.0.** It commits the probe and a generator of the fake
 profile of 10,000 games, turns the measurements into one command, and runs it on the owner's
-machine, twice, to show that its figures repeat. They go to [measurements.md](../measurements.md),
+machine, twice, to show that its figures repeat. They go to [measurements.md](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/measurements.md),
 where SlimeEngine's planning of Stage 6d can take them. The probe is a measuring tool, not
 interface work: it changes nothing that a person sees.
 

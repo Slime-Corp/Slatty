@@ -60,8 +60,9 @@ until met ([debt.md](debt.md)).
 Rivals:
 
 - **The interface** is judged by uwui's screen of reference "Slatty's library", against Steam and
-  the native gThumb and Nautilus, with uwui's lead of three times on its *own cost*
-  ([glossary](glossary.md)) ([uwui's quality bar](https://github.com/HoneySlatt/uwui/blob/main/docs/ROADMAP.md#2-quality-bar)).
+  the native gThumb and Nautilus, with uwui's lead of three times on its *own cost*,
+  what it adds above a *blank window*, a program that only clears its window
+  ([uwui's quality bar](https://github.com/HoneySlatt/uwui/blob/main/docs/ROADMAP.md#2-quality-bar)).
 - **The moments of play** are measured against **Steam** and **Heroic**, and GOG Galaxy for Linux
   once it ships: Play to the game's first frame, installs and updates end to end, download
   throughput, Slatty's cost while a game runs, the couch mode's input to photon against Steam's
@@ -95,32 +96,33 @@ GPU makers: AMD measured; Intel and NVIDIA not, until one is at hand. On a GPU t
 memory, video memory counts what it borrows from it (GTT) as well as `drm-memory-vram`.
 
 Budgets on the high tier, with the fake library of 10,000 games
-([testing.md](testing.md#the-application-at-10000-games)), release build. The figures measured are
-in [measurements.md](measurements.md).
+([testing.md](testing.md#the-application-at-10000-games)), release build. The latest
+figures are Iced's, taken on the former desktop; they are taken again before the port. How each is taken
+is in [testing.md](testing.md#the-application-at-10000-games).
 
-| Budget | Target | Measured by | Checked in |
-|---|---|---|---|
-| Library shown after start | The first frame drawn with the library in (the probe's `shown`, the compositor's wait included; the owner's choice, 2026-11-05) ≤ 95 ms warm, ≤ 135 ms cold | `slatty-measure` ([testing.md](testing.md#the-application-at-10000-games)) | By hand, when start-up changes |
-| Scrolling the grid | No frame missed at 240 Hz: p99 of the time between frames ≤ 5 ms, none above 6.25 ms (1.5 refresh intervals) | `slatty-measure desktop`, 1,200 frames | By hand, when the library or the grid changes |
-| Everything that moves, on uwui (Stage 5) | No refresh missed: scrolling, pages, drawers, the cover that flies to its page, the couch mode's focus; counted from the compositor's presentation feedback, variable refresh off | The port's probe | By hand, when motion changes |
-| Input to photon, on uwui (Stage 5) | Equal to uwui's blank window at the 99th percentile, within a tolerance and a sample count set at the first measure; desktop and couch mode | The light sensor's bench (SlimeEngine's Stage 6e) | By hand, once per stage |
-| Launching a game (set 2026-11-08, not measured yet) | Slatty's own cost above `umu-run` on the same game and Proton, isolation apart, at most a third of the best of Steam and Heroic; isolation within a budget of its own, its runtime copied once per version | Launches timed from outside, to the game's first frame | By hand, when launches change |
-| While a game runs (set 2026-11-08) | A blank window's video memory, a few tens of MB resident, no wake-up but the session's events; at most a third of the best rival's own cost | `slatty-measure`, with a fake game | By hand, when sessions change |
-| Back from a game (set 2026-11-08) | Slatty shown again within 100 ms of the game's end, the library in place and its first screen's covers shown | As above | As above |
-| Download controls (set 2026-11-08) | A speed cap held within 5 % over a stated window; Slatty says why each waiting download waits | A fake local server | By hand, when downloads change |
-| At 100,000 games (set 2026-11-08) | Lists made again, start and memory: figures set at Stage 5 by measure, on a fake profile of 100,000 games | `library_at_10000_games` and `slatty-measure`, on that profile | By hand, at Stage 5 |
-| `view` at 10,000 games | p99 ≤ 0.5 ms, library and Achievements | `library_at_10000_games` | By hand; in CI from Stage 4 |
-| Lists made again | ≤ 2.5 ms on the desktop, ≤ 3.5 ms in the couch mode | `library_at_10000_games` | As above |
-| A couch mode move | Shown in the next frame: message and view ≤ 0.1 ms | `library_at_10000_games` | As above |
-| At rest | No frame drawn, 0 CPU ticks, 0 wake-ups of Slatty's own in 60 s | `slatty-measure headless`: the probe's frames, `/proc/<pid>/stat`, context switches of every thread, voluntary and not (set 2026-11-05) | By hand, at each milestone that touches the interface or a background task |
-| Memory | ≤ 140 MB resident with every cover in; ≤ 200 MB after 200 game pages with key art | `slatty-measure headless`: `VmRSS` in `/proc/<pid>/status` | By hand, when images change |
-| Video memory (set 2026-11-05) | ≤ 256 MB with every cover in, after scrolling the whole grid, and after 200 game pages with key art | `slatty-measure headless`: `drm-memory-vram` in `/proc/<pid>/fdinfo` | As above |
-| GPU power at rest | No more than the desktop without Slatty | `slatty-measure desktop`: `power1_average` of the card | By hand, once per stage |
-| Command line start-up | `slatty library list` at 10,000 games ≤ 10 ms warm | `hyperfine` | By hand, when the command line changes |
-| Verifying a file | 1 GB in ≤ 0.45 s on four threads | `verifying_a_large_file` | By hand, when verification changes |
-| Bad input | Never a crash on a file or answer from outside (VDF, `appinfo.vdf`, GOG manifests, installers, archives) | Tests of hostile input; `cargo fuzz` from Stage 4 | `scripts/check.sh` (tests); fuzzing by hand and briefly in CI from Stage 4 |
-| Downloading a game (set 2026-11-05, not measured yet) | A GOG or Epic install takes ≥ 90 % of the rate of one plain download from the same server, with at most one core of CPU on average, unpacking and verifying included; at least as fast as the best rival: Heroic on the same build, run in turn; Steam by its share of its own servers' rate | A fake local server at a fixed rate; no account, no real download; the rivals with the owner's consent | By hand, when downloads change |
-| A cloud sync with nothing changed (set 2026-11-05, not measured yet) | Sends nothing, and ends in ≤ 50 ms off the network for 100 saves: it runs before each game | The tests' fake cloud | By hand, when the sync changes |
+| Budget | Target | Latest figure | Measured by | Checked in |
+|---|---|---|---|---|
+| Library shown after start | The first frame drawn with the library in (the probe's `shown`, the compositor's wait included; the owner's choice, 2026-11-05) ≤ 95 ms warm, ≤ 135 ms cold | 2026-11-05: 530 ms warm, 627 ms cold in a compositor without a screen; 461 to 724 ms warm on the desktop. The library itself is in the state after 70 ms warm, 155 ms cold | `slatty-measure` ([testing.md](testing.md#the-application-at-10000-games)) | By hand, when start-up changes |
+| Scrolling the grid | No frame missed at 240 Hz: p99 of the time between frames ≤ 5 ms, none above 6.25 ms (1.5 refresh intervals) | 2026-11-05: p50 5.1 ms, p99 37 to 51 ms, max 71 ms | `slatty-measure desktop`, 1,200 frames | By hand, when the library or the grid changes |
+| Everything that moves, on uwui (Stage 5) | No refresh missed: scrolling, pages, drawers, the cover that flies to its page, the couch mode's focus; counted from the compositor's presentation feedback, variable refresh off | Not built | The port's probe | By hand, when motion changes |
+| Input to photon, on uwui (Stage 5) | Equal to uwui's blank window at the 99th percentile, within a tolerance and a sample count set at the first measure; desktop and couch mode | Not built | The light sensor's bench (SlimeEngine's Stage 6e) | By hand, once per stage |
+| Launching a game (set 2026-11-08, not measured yet) | Slatty's own cost above `umu-run` on the same game and Proton, isolation apart, at most a third of the best of Steam and Heroic; isolation within a budget of its own, its runtime copied once per version | Not measured | Launches timed from outside, to the game's first frame | By hand, when launches change |
+| While a game runs (set 2026-11-08) | A blank window's video memory, a few tens of MB resident, no wake-up but the session's events; at most a third of the best rival's own cost | Not measured | `slatty-measure`, with a fake game | By hand, when sessions change |
+| Back from a game (set 2026-11-08) | Slatty shown again within 100 ms of the game's end, the library in place and its first screen's covers shown | Not measured | As above | As above |
+| Download controls (set 2026-11-08) | A speed cap held within 5 % over a stated window; Slatty says why each waiting download waits | Not built | A fake local server | By hand, when downloads change |
+| At 100,000 games (set 2026-11-08) | Lists made again, start and memory: figures set at Stage 5 by measure, on a fake profile of 100,000 games | Not measured | `library_at_10000_games` and `slatty-measure`, on that profile | By hand, at Stage 5 |
+| `view` at 10,000 games | p99 ≤ 0.5 ms, library and Achievements | 2026-10-10: library 0.13 ms, Achievements 0.16 ms | `library_at_10000_games` | By hand; in CI from Stage 4 |
+| Lists made again | ≤ 2.5 ms on the desktop, ≤ 3.5 ms in the couch mode | 1.8 to 2.0 ms on the desktop (2026-10-10), 3 ms in the couch mode (2026-10-13) | `library_at_10000_games` | As above |
+| A couch mode move | Shown in the next frame: message and view ≤ 0.1 ms | 2026-10-13: 7.5 µs, its view 5 to 8 µs | `library_at_10000_games` | As above |
+| At rest | No frame drawn, 0 CPU ticks, 0 wake-ups of Slatty's own in 60 s | 2026-11-10: 0 frames, 0 ticks, 120 wake-ups | `slatty-measure headless`: the probe's frames, `/proc/<pid>/stat`, context switches of every thread, voluntary and not (set 2026-11-05) | By hand, at each milestone that touches the interface or a background task |
+| Memory | ≤ 140 MB resident with every cover in; ≤ 200 MB after 200 game pages with key art | 2026-11-10: 153 MB; 223 MB after 200 game pages | `slatty-measure headless`: `VmRSS` in `/proc/<pid>/status` | By hand, when images change |
+| Video memory (set 2026-11-05) | ≤ 256 MB with every cover in, after scrolling the whole grid, and after 200 game pages with key art | 2026-11-10: 301 MB; 443 MB after scrolling; 387 MB after 200 game pages | `slatty-measure headless`: `drm-memory-vram` in `/proc/<pid>/fdinfo` | As above |
+| GPU power at rest | No more than the desktop without Slatty | 2026-11-05: 35 W, as without Slatty | `slatty-measure desktop`: `power1_average` of the card | By hand, once per stage |
+| Command line start-up | `slatty library list` at 10,000 games ≤ 10 ms warm | Not recorded | `hyperfine` | By hand, when the command line changes |
+| Verifying a file | 1 GB in ≤ 0.45 s on four threads | 2026-10-10: 0.37 to 0.44 s | `verifying_a_large_file` | By hand, when verification changes |
+| Bad input | Never a crash on a file or answer from outside (VDF, `appinfo.vdf`, GOG manifests, installers, archives) | The tests pass; no fuzzing yet | Tests of hostile input; `cargo fuzz` from Stage 4 | `scripts/check.sh` (tests); fuzzing by hand and briefly in CI from Stage 4 |
+| Downloading a game (set 2026-11-05, not measured yet) | A GOG or Epic install takes ≥ 90 % of the rate of one plain download from the same server, with at most one core of CPU on average, unpacking and verifying included; at least as fast as the best rival: Heroic on the same build, run in turn; Steam by its share of its own servers' rate | Not measured | A fake local server at a fixed rate; no account, no real download; the rivals with the owner's consent | By hand, when downloads change |
+| A cloud sync with nothing changed (set 2026-11-05, not measured yet) | Sends nothing, and ends in ≤ 50 ms off the network for 100 saves: it runs before each game | Not measured | The tests' fake cloud | By hand, when the sync changes |
 
 On uwui, where a line of the screen of reference "Slatty's library" is stricter than a budget
 above, that line is the budget: today gThumb's 4.19 ms at p99 while scrolling, and its 149.9 to
@@ -129,7 +131,9 @@ above, that line is the budget: today gThumb's 4.19 ms at p99 while scrolling, a
 
 Iteration, set by the owner on 2026-11-05: a CI run ≤ 20 min; `scripts/check.sh` ≤ 10 min warm on
 the high tier; `cargo test -p slatty-core` ≤ 1 min. Measured from GitHub's run times and `time`;
-checked at each change to CI or to the checks. Compiling, set 2026-11-08: uwui's budgets for an
+checked at each change to CI or to the checks. The latest, 2026-11-05: a warm CI run 9 min 13 s, all of
+it the Nix package's, up to 20 min 35 s with a cold cache (2026-11-11); `scripts/check.sh` 5 min 29 s warm;
+the core's tests 24 s after a change. Compiling, set 2026-11-08: uwui's budgets for an
 application once SlimeEngine's M6d.10 sets them, a change of the interface seen within 2 s already
 among them; Slatty's present build times measured during the pause, as a floor, once the owner
 agrees.

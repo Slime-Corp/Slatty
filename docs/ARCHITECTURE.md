@@ -256,7 +256,7 @@ load credentials with `Account::load_for`, which refuses when another account is
   or key art goes through them too.
 
 `library_at_10000_games` (an ignored test) measures the views; [testing](testing.md) says how the
-application itself is measured, and [measurements](measurements.md) what it found.
+application itself is measured, and the [quality bar](ROADMAP.md#quality-bar) has the latest figures.
 
 ## Rules every part follows
 

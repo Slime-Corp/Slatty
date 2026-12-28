@@ -37,17 +37,17 @@ removed when it is paid; the current stage's plan is in [PLAN.md](PLAN.md).
   it is to be found. To be fixed in Stage 5, whose exit is within the quality bar
   ([ADR-0034](adr/0034-what-slatty-is-to-become.md)).
 - **Start-up misses its budget**
-  ([M5.0](measurements.md#the-application-at-10000-games-by-slatty-measure-2026-11-05)): the first
+  ([quality bar](ROADMAP.md#quality-bar)): the first
   frame shows 370–630 ms after the library is in the state, of which about 230 ms is the
   compositor's answer to it; the rest is not explained. A cold start also takes 155 ms to put the
   library in the state, past the 135 ms budget. To be understood before uwui's port is measured
   against it.
 - **Scrolling stalls on each new row of covers**
-  ([M5.0](measurements.md#the-application-at-10000-games-by-slatty-measure-2026-11-05)): a
+  ([quality bar](ROADMAP.md#quality-bar)): a
   frame of about 30 ms each time, for a reason not yet found, and the median frame misses 240 Hz
   too. For uwui's port.
 - **Memory over its budgets**
-  ([M5.0](measurements.md#the-application-at-10000-games-by-slatty-measure-2026-11-05)): resident
+  ([quality bar](ROADMAP.md#quality-bar)): resident
   memory with every cover in and after 200 game pages; video memory at all three points (about
   300 MB, 452 MB and 388 MB, against 256 MB). For uwui's port.
 - **The Nix package sets the CI's pace**: CI runs `scripts/check.sh` in three parts at once, with
@@ -55,16 +55,14 @@ removed when it is paid; the current stage's plan is in [PLAN.md](PLAN.md).
   run took 9 min 13 s, within its 20 minutes, the package's 9 minutes being all of it, as no Cargo
   cache reaches its build. A run whose Linux cache is cold, after a change to `Cargo.lock` or
   `flake.lock`, took 18 min 55 s once, and a run on 2026-11-11 took 20 min 35 s, over the budget.
-  Building the package with crane is the step left
-  ([measurements.md](measurements.md#ci-in-three-parts-2026-11-05)).
+  Building the package with crane is the step left.
 - **The download and no-change sync budgets are not measured** (set 2026-11-05): their benchmarks
   are to be written.
 - **A crash leaves no report** ([quality bar](ROADMAP.md#quality-bar)): to be built in the core and
   the command line; the interface's notice waits for uwui (Stage 5), as Iced receives bug fixes
   only. Nor are hours of use counted. Nor does Slatty keep a journal of what its operations
   decided: its logs go to stderr alone, so a cloud sync that went wrong cannot be explained after
-  the fact (M3.3's open failure). Where it is paid is the owner's decision
-  ([audit](audits/2026-11-17-architecture.md)).
+  the fact (M3.3's open failure). Where it is paid is the owner's decision.
 - **Limits of what protects the game files the person changed**
   ([ADR-0046](adr/0046-game-files-the-person-changed.md)): a tool that gives a file back its exact
   size and date hides its change; a file rewritten by the game or GOG's setup counts as the
@@ -101,8 +99,7 @@ removed when it is paid; the current stage's plan is in [PLAN.md](PLAN.md).
 - **Saves' limits**: backups of saves are never deleted, so they grow without bound; a save is
   held whole in memory, up to 4 GiB, more than the lowest tier has; a cloud sync cannot be
   cancelled. Stage 8's history and retention ([ADR-0034](adr/0034-what-slatty-is-to-become.md))
-  pay the first; the others are the owner's decision
-  ([audit](audits/2026-11-17-architecture.md)).
+  pay the first; the others are the owner's decision.
 - **On Windows, a crash dump may hold session tokens** ([SECURITY.md](../SECURITY.md)): where
   Windows Error Reporting's local dumps are turned on, or in the small dump it may send to
   Microsoft. Linux's are off ([ADR-0037](adr/0037-core-dumps-kept-off.md)); a crash handler
@@ -173,5 +170,4 @@ removed when it is paid; the current stage's plan is in [PLAN.md](PLAN.md).
   stopped and whose own programs are not followed
   ([ADR-0028](adr/0028-windows-asks-before-gogs-setup-at-launch.md)): M3.3's check on Windows saw
   its prompt come to the front, not these. Flushing every installed file was measured there, in a
-  virtual machine only
-  ([measurements.md](measurements.md#flushing-every-installed-file-on-windows-2026-11-05)).
+  virtual machine only: about 1.1 ms a file, which nearly doubles the time of writing small ones.

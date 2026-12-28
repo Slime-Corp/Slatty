@@ -80,7 +80,7 @@ same change:
 | The known debt: a shortcut taken, a bar missed, dead code found, something not checked for real | [docs/debt.md](docs/debt.md) |
 | A stage reshaped, merged or dropped, a budget | [docs/ROADMAP.md](docs/ROADMAP.md), which the owner decides |
 | How something is tested or measured, a test that needs real tools | [docs/testing.md](docs/testing.md) |
-| A figure measured | [docs/measurements.md](docs/measurements.md) |
+| A figure measured | The [quality bar](docs/ROADMAP.md#quality-bar), in place of the last one, with its date and machine; the commit's message has the detail |
 | A real check against GOG, Steam, Epic or Windows (pass or fail) | [docs/compatibility.md](docs/compatibility.md) |
 | A panel, a setting, a stored file | [docs/user-guide.md](docs/user-guide.md) |
 | A command or an option | [docs/command-line.md](docs/command-line.md), and the user guide where it shows the command |
@@ -89,7 +89,6 @@ same change:
 | Cloud sync rules | [docs/cloud-saves.md](docs/cloud-saves.md) |
 | A theme token | [docs/theming.md](docs/theming.md) |
 | What leaves the computer, how secrets or files are protected | [SECURITY.md](SECURITY.md) |
-| A term the project coins or uses in a sense of its own | [docs/glossary.md](docs/glossary.md) |
 | Anything a user of the next version will notice | [CHANGELOG.md](CHANGELOG.md), and README's features |
 
 ## Sending a change

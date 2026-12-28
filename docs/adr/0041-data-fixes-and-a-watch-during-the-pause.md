@@ -10,7 +10,7 @@
 On 2026-12-13 the owner asked whether Slatty is built to evolve easily, as hardware, software and
 the features people expect change fast, and whether a milestone should start soon for it.
 
-The [architecture audit of 2026-11-17](../audits/2026-11-17-architecture.md) had answered most of
+The [architecture audit of 2026-11-17](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/audits/2026-11-17-architecture.md) had answered most of
 it: sound where one file at a time protects the person's data, weaker where several things must
 change together. Its open findings still hold on the code of 2026-12-13: the long operations live
 in the interface's state ([ADR-0038](0038-long-operations-owned-by-the-core.md) decides their

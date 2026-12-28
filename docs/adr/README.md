@@ -24,6 +24,10 @@ Replaced by a page: 0002 and 0032 by [outside-knowledge.md](../rules/outside-kno
 One order changed since: 0030 has Slatty ported second onto uwui, in uwui's first stage. It is now ported
 in uwui's Stage 3 ([PLAN](../PLAN.md)). The rest of 0030 holds.
 
+What the records link to and the project no longer keeps (`measurements.md`, `history.md`, the audits) is
+in Git: the links lead to its last version. The latest figures are in the
+[quality bar](../ROADMAP.md#quality-bar).
+
 ## The records
 
 An ADR records one decision: its context, the decision, the alternatives rejected and the

@@ -121,7 +121,7 @@
             clippy
             rust-analyzer
             pkg-config
-            # Links faster after each change (docs/measurements.md).
+            # Links faster after each change (2 s rather than 5 s for the tests, 2026-12-26).
             mold
             sqlite
             comet-gog

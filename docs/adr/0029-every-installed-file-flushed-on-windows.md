@@ -28,4 +28,4 @@ large files on their size, as on Linux, and checks the small ones again.
 ## Consequences
 
 - An install of many small files costs one flush each on Windows. Its cost is to be measured on
-  Windows (`fsutil::tests::syncing_every_small_file`, [measurements.md](../measurements.md)).
+  Windows (`fsutil::tests::syncing_every_small_file`, [measurements.md](https://github.com/Slime-Corp/Slatty/blob/36df60f817667b4eab98dadd327f318766c5de63/docs/measurements.md)).
