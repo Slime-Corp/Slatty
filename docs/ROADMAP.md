@@ -62,7 +62,7 @@ Rivals:
 - **The interface** is judged by uwui's screen of reference "Slatty's library", against Steam and
   the native gThumb and Nautilus, with uwui's lead of three times on its *own cost*,
   what it adds above a *blank window*, a program that only clears its window
-  ([uwui's quality bar](https://github.com/HoneySlatt/uwui/blob/main/docs/ROADMAP.md#2-quality-bar)).
+  ([uwui's quality bar](https://github.com/Slime-Corp/uwui/blob/main/docs/quality-bar.md)).
 - **The moments of play** are measured against **Steam** and **Heroic**, and GOG Galaxy for Linux
   once it ships: Play to the game's first frame, installs and updates end to end, download
   throughput, Slatty's cost while a game runs, the couch mode's input to photon against Steam's
@@ -127,7 +127,7 @@ is in [testing.md](testing.md#the-application-at-10000-games).
 On uwui, where a line of the screen of reference "Slatty's library" is stricter than a budget
 above, that line is the budget: today gThumb's 4.19 ms at p99 while scrolling, and its 149.9 to
 153.8 MB of video memory
-([uwui's measurements](https://github.com/HoneySlatt/uwui/blob/main/docs/measurements.md#slattys-library)).
+([uwui's measurements](https://github.com/Slime-Corp/uwui/blob/6b912a0f122f370edf2d955a98c3df08d888d647/docs/measurements.md#slattys-library)).
 
 Iteration, set by the owner on 2026-11-05: a CI run ≤ 20 min; `scripts/check.sh` ≤ 10 min warm on
 the high tier; `cargo test -p slatty-core` ≤ 1 min. Measured from GitHub's run times and `time`;
@@ -180,7 +180,7 @@ written before the test; uwui's test of signature, which checks that Slatty is n
 application of uwui by its look. HDR as soon as uwui offers it, said not supported until then. Beside
 its own budgets, Slatty on uwui beats Steam, gThumb and Nautilus on each criterion of uwui's screen
 of reference "Slatty's library"; uwui's lead of three times there is measured, and a figure missed
-is debt ([uwui's quality bar](https://github.com/HoneySlatt/uwui/blob/main/docs/ROADMAP.md#2-quality-bar)).
+is debt ([uwui's quality bar](https://github.com/Slime-Corp/uwui/blob/main/docs/quality-bar.md)).
 
 Agents, set 2026-11-08: from Stage 5, at each stage's end, tester agents drive Slatty end to end
 through uwui's MCP server, on the fake profile and fake GOG and Epic servers, and report what

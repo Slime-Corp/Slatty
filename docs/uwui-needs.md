@@ -209,11 +209,11 @@ These stay in Slatty. They ask uwui only for the general needs above.
 ## A screen of reference for Slatty
 
 uwui already measures Slatty's library as one of its screens of reference
-([uwui's quality bar](https://github.com/HoneySlatt/uwui/blob/main/docs/ROADMAP.md#screens-of-reference)):
+([uwui's quality bar](https://github.com/Slime-Corp/uwui/blob/main/docs/quality-bar.md#screens-of-reference)):
 10,000 covers scrolled 16 logical pixels a frame for 1,200 frames, then a game's page opened, its
 key art fading in. Its floor is Slatty on Iced, measured on 2026-11-06; its bar, the best of Steam,
 gThumb and Nautilus on each criterion
-([uwui's measurements](https://github.com/HoneySlatt/uwui/blob/main/docs/measurements.md#slattys-library-with-iced-2026-11-06)).
+([uwui's measurements](https://github.com/Slime-Corp/uwui/blob/6b912a0f122f370edf2d955a98c3df08d888d647/docs/measurements.md#slattys-library-with-iced-2026-11-06)).
 Slatty's port must beat both (ADR-0034); beating each line is the least. uwui also asks a lead: its
 *own cost*, what a program adds above a *blank window* that only clears and presents, at most a third
 of the best rival's, and the blank window's figure at rest and from input to present. Slatty measures

@@ -28,12 +28,12 @@ What the decisions start from:
   ask of every application on uwui a lead on its rivals, measured as its *own cost* above a
   *blank window*; input timed to the photon by a light sensor; blind tests; a test of signature; budgets
   of compiling; 99.9 % of hours without a crash; actions declared once for users' agents; and no
-  line written for one platform. uwui's [roadmap](https://github.com/HoneySlatt/uwui/blob/main/docs/ROADMAP.md#2-quality-bar)
+  line written for one platform. uwui's [quality bar](https://github.com/Slime-Corp/uwui/blob/main/docs/quality-bar.md)
   holds them.
 - **What is measured.** On the screen of reference "Slatty's library", Slatty on Iced beats Steam
   on start, memory and rest, but scrolls less steadily than Steam (p99 16.5 ms against 8.2 ms), and
   a native program, gThumb or Nautilus, beats it on start, scrolling, video memory and wake-ups
-  ([uwui's measurements](https://github.com/HoneySlatt/uwui/blob/main/docs/measurements.md#slattys-library)).
+  ([uwui's measurements](https://github.com/Slime-Corp/uwui/blob/6b912a0f122f370edf2d955a98c3df08d888d647/docs/measurements.md#slattys-library)).
   Being lighter than a launcher built on Chromium is not being the best.
 - **What nobody measures.** A survey of the field on 2026-11-08 found no independent figure, from
   any launcher, for the time from Play to the game, for download throughput, or for a library of

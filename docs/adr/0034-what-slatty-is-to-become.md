@@ -162,7 +162,7 @@ The budget of a cold start on a hard disk stays, measured once a hard disk is at
 **The port's exit.** Slatty on uwui runs at least as well as on Iced (ADR-0030), within its
 [quality bar](../ROADMAP.md#quality-bar), and better than Steam, gThumb and Nautilus on each
 criterion of uwui's screen of reference "Slatty's library"
-([uwui's quality bar](https://github.com/HoneySlatt/uwui/blob/main/docs/ROADMAP.md#the-bar-of-each-screen)).
+([uwui's quality bar](https://github.com/Slime-Corp/uwui/blob/main/docs/quality-bar.md#the-bar-of-each-screen)).
 
 **The interface's state, as if Slatty started today.** `slatty-core` holds all behaviour, as now.
 Beside it, a layer of **pure models**, free of any framework: the library's lists, sorting and
